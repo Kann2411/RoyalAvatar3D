@@ -1,0 +1,6 @@
+{
+    "name": "RoyalGames.Mundo",
+    "rootNamespace": "RoyalGames.Mundo",
+    "references": ["Unity.InputSystem"],
+    "autoReferenced": true
+}

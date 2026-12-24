@@ -1,0 +1,7 @@
+{
+    "name": "RoyalGames.Mundo.Editor",
+    "rootNamespace": "RoyalGames.Mundo.EditorTools",
+    "references": ["RoyalGames.Mundo", "UnityEngine.UI"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

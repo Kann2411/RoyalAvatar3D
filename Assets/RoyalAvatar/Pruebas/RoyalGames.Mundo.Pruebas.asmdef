@@ -1,0 +1,9 @@
+{
+    "name": "RoyalGames.Mundo.Pruebas",
+    "rootNamespace": "RoyalGames.Mundo.Pruebas",
+    "references": ["RoyalGames.Mundo", "Unity.InputSystem", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+    "overrideReferences": true,
+    "precompiledReferences": ["nunit.framework.dll"],
+    "autoReferenced": false,
+    "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}
