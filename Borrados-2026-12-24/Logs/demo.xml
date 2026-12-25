@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-24 21:46:11Z" end-time="2026-12-24 21:46:58Z" duration="46,4670549">
+  <test-suite type="TestSuite" id="1000" name="RoyalMundo3D" fullname="RoyalMundo3D" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-24 21:46:11Z" end-time="2026-12-24 21:46:58Z" duration="46.467055" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1023" name="RoyalGames.Mundo.Pruebas.dll" fullname="D:/Kann/Desktop/Documentos/Proyectos/RoyalMundo3D/Library/ScriptAssemblies/RoyalGames.Mundo.Pruebas.dll" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-24 21:46:11Z" end-time="2026-12-24 21:46:58Z" duration="46.454261" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="16476" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1024" name="RoyalGames" fullname="RoyalGames" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-24 21:46:11Z" end-time="2026-12-24 21:46:58Z" duration="46.453323" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1025" name="Mundo" fullname="RoyalGames.Mundo" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-24 21:46:11Z" end-time="2026-12-24 21:46:58Z" duration="46.452593" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1026" name="Pruebas" fullname="RoyalGames.Mundo.Pruebas" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-24 21:46:11Z" end-time="2026-12-24 21:46:58Z" duration="46.452038" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="GrabarDemo" fullname="RoyalGames.Mundo.Pruebas.GrabarDemo" classname="RoyalGames.Mundo.Pruebas.GrabarDemo" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-24 21:46:11Z" end-time="2026-12-24 21:46:58Z" duration="46.449758" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1005" name="Recorrido" fullname="RoyalGames.Mundo.Pruebas.GrabarDemo.Recorrido" methodname="Recorrido" classname="RoyalGames.Mundo.Pruebas.GrabarDemo" runstate="Runnable" seed="287906369" result="Passed" start-time="2026-12-24 21:46:11Z" end-time="2026-12-24 21:46:56Z" duration="45.064255" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="Timeout" value="900000" />
+                </properties>
+                <output><![CDATA[[DEMO] recorrido grabado: 1674 cuadros
+]]></output>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1004" name="VolcarClips" fullname="RoyalGames.Mundo.Pruebas.GrabarDemo.VolcarClips" classname="RoyalGames.Mundo.Pruebas.GrabarDemo" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-24 21:46:56Z" end-time="2026-12-24 21:46:58Z" duration="1.365834" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="1002" name="VolcarClips(&quot;Mujer&quot;)" fullname="RoyalGames.Mundo.Pruebas.GrabarDemo.VolcarClips(&quot;Mujer&quot;)" methodname="VolcarClips" classname="RoyalGames.Mundo.Pruebas.GrabarDemo" runstate="Runnable" seed="1506225193" result="Passed" start-time="2026-12-24 21:46:56Z" end-time="2026-12-24 21:46:57Z" duration="0.781770" asserts="0">
+                  <properties />
+                  <output><![CDATA[[DEMO] Mujer Quieto: 251 cuadros, 8,333 s, humanoide True, repite True
+[DEMO] Mujer Caminar: 30 cuadros, 0,967 s, humanoide True, repite True
+[DEMO] Mujer Correr: 22 cuadros, 0,700 s, humanoide True, repite True
+[DEMO] Mujer Bailar: 461 cuadros, 15,333 s, humanoide True, repite True
+[DEMO] Mujer Saludar: 27 cuadros, 0,867 s, humanoide True, repite True
+]]></output>
+                </test-case>
+                <test-case id="1003" name="VolcarClips(&quot;Hombre&quot;)" fullname="RoyalGames.Mundo.Pruebas.GrabarDemo.VolcarClips(&quot;Hombre&quot;)" methodname="VolcarClips" classname="RoyalGames.Mundo.Pruebas.GrabarDemo" runstate="Runnable" seed="755650942" result="Passed" start-time="2026-12-24 21:46:57Z" end-time="2026-12-24 21:46:58Z" duration="0.580464" asserts="0">
+                  <properties />
+                  <output><![CDATA[[DEMO] Hombre Quieto: 299 cuadros, 9,933 s, humanoide True, repite True
+[DEMO] Hombre Caminar: 32 cuadros, 1,033 s, humanoide True, repite True
+[DEMO] Hombre Correr: 22 cuadros, 0,700 s, humanoide True, repite True
+[DEMO] Hombre Bailar: 461 cuadros, 15,333 s, humanoide True, repite True
+[DEMO] Hombre Saludar: 17 cuadros, 0,533 s, humanoide True, repite True
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -50,7 +50,8 @@ namespace RoyalGames.Mundo
         void LeerEntrada()
         {
             var mouse = Mouse.current;
-            if (mouse != null)
+            // Sobre el panel del cuerpo el mouse mueve los deslizadores, no la cámara.
+            if (mouse != null && !PanelCuerpo.Tapa(mouse.position.ReadValue()))
             {
                 if (mouse.leftButton.isPressed || mouse.rightButton.isPressed)
                 {

@@ -11,15 +11,46 @@ using UnityEngine.UI;
 namespace RoyalGames.Mundo.EditorTools
 {
     /// <summary>
-    /// Configura los FBX de Mixamo y arma el material, el Animator, el prefab y la escena de prueba.
-    /// Se puede volver a correr desde el menú RoyalGames cuando cambie el modelo.
+    /// Configura los FBX de los avatares y arma los materiales, los Animator, el prefab y la escena de prueba.
+    /// Se puede volver a correr desde el menú RoyalGames cuando cambie un modelo.
     /// </summary>
     public static class ArmarProyecto
     {
+        /// <summary>
+        /// Archivos y medidas de un avatar. Cada uno usa sus propios clips: la mujer tiene la cadera
+        /// más ancha y otro porte, y con los del hombre las manos se le meten en el cuerpo.
+        /// </summary>
+        class Ficha
+        {
+            public string Nombre;
+            public string Archivo;
+            public string Textura;
+            public string Piel;
+            // En m/s, medidas sobre el pie apoyado de sus clips de caminar y correr.
+            public float Caminar;
+            public float Correr;
+
+            public string Modelo => $"{Raiz}/Modelo/{Archivo}.fbx";
+            public string Animacion(string clip) => $"{Raiz}/Animaciones/{Archivo}@{clip}.fbx";
+        }
+
+        // La escena arranca con el primero.
+        static readonly Ficha[] Fichas =
+        {
+            new Ficha
+            {
+                Nombre = "Mujer", Archivo = "RoyalAvatarMujer", Textura = "avatar_mujer", Piel = "PielMujer",
+                Caminar = 1.58f, Correr = 3.34f
+            },
+            new Ficha
+            {
+                Nombre = "Hombre", Archivo = "RoyalAvatar", Textura = "avatar", Piel = "Piel",
+                Caminar = 1.55f, Correr = 4f
+            }
+        };
+
         const string Raiz = "Assets/RoyalAvatar";
         const string Generado = Raiz + "/Generado";
-        const string Modelo = Raiz + "/Modelo/RoyalAvatar.fbx";
-        const string Animaciones = Raiz + "/Animaciones/RoyalAvatar@";
         public const string Escena = Raiz + "/PruebaAvatar.unity";
 
         static readonly Color Dorado = new Color(0.86f, 0.66f, 0.27f);
@@ -34,11 +65,15 @@ namespace RoyalGames.Mundo.EditorTools
             CrearCarpeta(Generado);
             AssetDatabase.Refresh();
 
-            ConfigurarModelos();
-            var piel = CrearPiel();
-            UsarPiel(piel);
-            var controlador = CrearAnimador();
-            CrearEscena(controlador);
+            var mascara = CrearMascara();
+            var controladores = new AnimatorController[Fichas.Length];
+            for (int i = 0; i < Fichas.Length; i++)
+            {
+                ConfigurarModelos(Fichas[i]);
+                UsarPiel(Fichas[i], CrearPiel(Fichas[i]));
+                controladores[i] = CrearAnimador(Fichas[i], mascara);
+            }
+            CrearEscena(controladores);
 
             PlayerSettings.companyName = "RoyalGames";
             PlayerSettings.productName = "RoyalMundo3D";
@@ -48,29 +83,32 @@ namespace RoyalGames.Mundo.EditorTools
 
         // ---------- Modelos ----------
 
-        static void ConfigurarModelos()
+        static void ConfigurarModelos(Ficha ficha)
         {
-            // Los FBX sin malla vienen en pose T exacta y el del avatar en pose A.
-            // El Avatar humanoide se define con la pose T y lo comparten todos: si se
-            // creara desde la pose A, los brazos quedarían corridos.
-            string referencia = Animaciones + "Walking.fbx";
-            Configurar(referencia, "Caminar", null);
-            var avatar = AssetDatabase.LoadAllAssetsAtPath(referencia).OfType<Avatar>().FirstOrDefault();
+            // Los FBX sin malla vienen en pose T exacta y el del hombre con malla, en pose A.
+            // El Avatar humanoide se define con la pose T y lo comparten todos los archivos
+            // del mismo personaje: si se creara desde la pose A, los brazos quedarían corridos.
+            string referencia = ficha.Animacion("Walking");
+            Configurar(referencia, "Caminar", null, false);
+            var avatar = AvatarDe(ficha);
             if (avatar == null || !avatar.isValid || !avatar.isHuman)
                 throw new Exception("Unity no pudo crear el Avatar humanoide desde " + referencia);
 
-            Configurar(Animaciones + "Running.fbx", "Correr", avatar);
-            Configurar(Animaciones + "Waving.fbx", "Saludar", avatar);
-            Configurar(Animaciones + "HipHopDancing.fbx", "Bailar", avatar);
-            Configurar(Modelo, "Quieto", avatar);
+            Configurar(ficha.Animacion("Running"), "Correr", avatar, false);
+            Configurar(ficha.Animacion("Waving"), "Saludar", avatar, false);
+            Configurar(ficha.Animacion("HipHopDancing"), "Bailar", avatar, false);
+            Configurar(ficha.Modelo, "Quieto", avatar, true);
+            ArmarCuerpo.RevisarModelo(ficha.Modelo);
         }
 
-        static void Configurar(string ruta, string nombreClip, Avatar avatar)
+        static Avatar AvatarDe(Ficha ficha) =>
+            AssetDatabase.LoadAllAssetsAtPath(ficha.Animacion("Walking")).OfType<Avatar>().FirstOrDefault();
+
+        static void Configurar(string ruta, string nombreClip, Avatar avatar, bool conMalla)
         {
             var importador = (ModelImporter)AssetImporter.GetAtPath(ruta);
             if (importador == null) throw new Exception("No se encontró " + ruta);
 
-            bool conMalla = ruta == Modelo;
             importador.animationType = ModelImporterAnimationType.Human;
             importador.avatarSetup = avatar == null
                 ? ModelImporterAvatarSetup.CreateFromThisModel
@@ -78,6 +116,8 @@ namespace RoyalGames.Mundo.EditorTools
             if (avatar != null) importador.sourceAvatar = avatar;
             importador.importCameras = false;
             importador.importLights = false;
+            // El modelo con malla trae las formas del cuerpo (gordo, delgado, musculoso).
+            if (conMalla) ArmarCuerpo.PrepararModelo(importador);
             // Los huesos quedan expuestos para poder colgarles prendas y accesorios.
             importador.optimizeGameObjects = false;
             importador.materialImportMode = conMalla
@@ -115,9 +155,10 @@ namespace RoyalGames.Mundo.EditorTools
 
         // ---------- Materiales ----------
 
-        static Material CrearPiel()
+        static Material CrearPiel(Ficha ficha)
         {
-            string rutaNormal = Raiz + "/Texturas/avatar_normal.png";
+            string textura = $"{Raiz}/Texturas/{ficha.Textura}";
+            string rutaNormal = textura + "_normal.png";
             var normal = (TextureImporter)AssetImporter.GetAtPath(rutaNormal);
             if (normal.textureType != TextureImporterType.NormalMap)
             {
@@ -125,18 +166,19 @@ namespace RoyalGames.Mundo.EditorTools
                 normal.SaveAndReimport();
             }
 
-            var piel = CrearMaterial("Piel", Color.white, 0.32f, 0f);
-            piel.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(Raiz + "/Texturas/avatar_color.jpg"));
+            var piel = CrearMaterial(ficha.Piel, Color.white, 0.32f, 0f);
+            piel.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(textura + "_color.jpg"));
             piel.SetTexture("_BumpMap", AssetDatabase.LoadAssetAtPath<Texture2D>(rutaNormal));
             piel.SetFloat("_BumpScale", 0.8f);
             piel.EnableKeyword("_NORMALMAP");
             return piel;
         }
 
-        static void UsarPiel(Material piel)
+        static void UsarPiel(Ficha ficha, Material piel)
         {
-            var importador = (ModelImporter)AssetImporter.GetAtPath(Modelo);
-            var nombres = AssetDatabase.LoadAllAssetsAtPath(Modelo).OfType<Material>().Select(m => m.name).ToArray();
+            var importador = (ModelImporter)AssetImporter.GetAtPath(ficha.Modelo);
+            var nombres = AssetDatabase.LoadAllAssetsAtPath(ficha.Modelo)
+                .OfType<Material>().Select(m => m.name).ToArray();
             foreach (var nombre in nombres)
                 importador.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), nombre), piel);
             if (nombres.Length > 0) importador.SaveAndReimport();
@@ -192,9 +234,9 @@ namespace RoyalGames.Mundo.EditorTools
 
         // ---------- Animator ----------
 
-        static AnimatorController CrearAnimador()
+        static AnimatorController CrearAnimador(Ficha ficha, AvatarMask mascara)
         {
-            string ruta = Generado + "/RoyalAvatar.controller";
+            string ruta = $"{Generado}/{ficha.Archivo}.controller";
             AssetDatabase.DeleteAsset(ruta);
             var controlador = AnimatorController.CreateAnimatorControllerAtPath(ruta);
             controlador.AddParameter("Velocidad", AnimatorControllerParameterType.Float);
@@ -205,26 +247,17 @@ namespace RoyalGames.Mundo.EditorTools
             mezcla.blendType = BlendTreeType.Simple1D;
             mezcla.blendParameter = "Velocidad";
             mezcla.useAutomaticThresholds = false;
-            mezcla.AddChild(Clip(Modelo), 0f);
-            mezcla.AddChild(Clip(Animaciones + "Walking.fbx"), ControlAvatar.VelocidadCaminar);
-            mezcla.AddChild(Clip(Animaciones + "Running.fbx"), ControlAvatar.VelocidadCorrer);
+            mezcla.AddChild(Clip(ficha.Modelo), 0f);
+            mezcla.AddChild(Clip(ficha.Animacion("Walking")), ficha.Caminar);
+            mezcla.AddChild(Clip(ficha.Animacion("Running")), ficha.Correr);
             moverse.iKOnFeet = true;
 
             var cuerpo = controlador.layers[0].stateMachine;
             cuerpo.defaultState = moverse;
             var bailar = cuerpo.AddState("Bailar");
-            bailar.motion = Clip(Animaciones + "HipHopDancing.fbx");
+            bailar.motion = Clip(ficha.Animacion("HipHopDancing"));
             bailar.iKOnFeet = true;
             Conectar(moverse, bailar, "Bailando", 0.25f);
-
-            // El saludo mueve solo el brazo derecho: se puede saludar caminando.
-            string rutaMascara = Generado + "/BrazoDerecho.mask";
-            AssetDatabase.DeleteAsset(rutaMascara);
-            var mascara = new AvatarMask();
-            for (var parte = AvatarMaskBodyPart.Root; parte < AvatarMaskBodyPart.LastBodyPart; parte++)
-                mascara.SetHumanoidBodyPartActive(parte,
-                    parte == AvatarMaskBodyPart.RightArm || parte == AvatarMaskBodyPart.RightFingers);
-            AssetDatabase.CreateAsset(mascara, rutaMascara);
 
             var gestos = new AnimatorStateMachine { name = "Gestos", hideFlags = HideFlags.HideInHierarchy };
             AssetDatabase.AddObjectToAsset(gestos, controlador);
@@ -239,11 +272,24 @@ namespace RoyalGames.Mundo.EditorTools
             var nada = gestos.AddState("Nada");
             gestos.defaultState = nada;
             var saludar = gestos.AddState("Saludar");
-            saludar.motion = Clip(Animaciones + "Waving.fbx");
+            saludar.motion = Clip(ficha.Animacion("Waving"));
             Conectar(nada, saludar, "Saludando", 0.25f);
 
             EditorUtility.SetDirty(controlador);
             return controlador;
+        }
+
+        /// <summary>El saludo mueve solo el brazo derecho: se puede saludar caminando.</summary>
+        static AvatarMask CrearMascara()
+        {
+            string ruta = Generado + "/BrazoDerecho.mask";
+            AssetDatabase.DeleteAsset(ruta);
+            var mascara = new AvatarMask();
+            for (var parte = AvatarMaskBodyPart.Root; parte < AvatarMaskBodyPart.LastBodyPart; parte++)
+                mascara.SetHumanoidBodyPartActive(parte,
+                    parte == AvatarMaskBodyPart.RightArm || parte == AvatarMaskBodyPart.RightFingers);
+            AssetDatabase.CreateAsset(mascara, ruta);
+            return mascara;
         }
 
         static void Conectar(AnimatorState reposo, AnimatorState accion, string parametro, float duracion)
@@ -262,13 +308,13 @@ namespace RoyalGames.Mundo.EditorTools
 
         // ---------- Escena ----------
 
-        static void CrearEscena(AnimatorController controlador)
+        static void CrearEscena(AnimatorController[] controladores)
         {
             var escena = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             CrearLuz();
             CrearPlaza();
-            var jugador = CrearJugador(controlador);
+            var jugador = CrearJugador(controladores);
             var camara = CrearCamara(jugador.transform);
             Asignar(jugador.GetComponent<ControlAvatar>(), "camara", camara.transform);
             CrearAyuda();
@@ -277,45 +323,66 @@ namespace RoyalGames.Mundo.EditorTools
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(Escena, true) };
         }
 
-        static GameObject CrearJugador(AnimatorController controlador)
+        static GameObject CrearJugador(AnimatorController[] controladores)
         {
             var jugador = new GameObject("Jugador");
-            var modelo = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(Modelo));
-            modelo.name = "Avatar";
-            modelo.transform.SetParent(jugador.transform, false);
-
-            var animador = modelo.GetComponent<Animator>();
-            if (animador == null) animador = modelo.AddComponent<Animator>();
-            // Unity 2022.3 importa el modelo con "Copy From Other" pero sin Animator ni Avatar
-            // (quizás porque el nodo de la malla se llama igual que la raíz). Se usa el Avatar
-            // de referencia, que es el mismo que tendría que haber copiado.
-            if (animador.avatar == null)
-                animador.avatar = AssetDatabase.LoadAllAssetsAtPath(Animaciones + "Walking.fbx")
-                    .OfType<Avatar>().FirstOrDefault();
-            animador.runtimeAnimatorController = controlador;
-            animador.applyRootMotion = false;
-            if (animador.avatar == null || !animador.avatar.isHuman)
-                throw new Exception("El avatar no quedó como humanoide.");
-
-            float alto = modelo.GetComponentInChildren<SkinnedMeshRenderer>().bounds.size.y;
-            Debug.Log($"[RoyalGames] Altura del avatar: {alto:0.00} m");
-            if (alto < 1.6f || alto > 1.9f)
-                throw new Exception($"La altura del avatar es {alto:0.00} m y debería ser cercana a 1,75 m.");
-
             var cuerpo = jugador.AddComponent<CharacterController>();
             cuerpo.height = 1.75f;
             cuerpo.radius = 0.28f;
             cuerpo.skinWidth = 0.03f;
             cuerpo.center = new Vector3(0f, 1.75f / 2f + 0.03f, 0f);
             cuerpo.stepOffset = 0.3f;
-            jugador.AddComponent<ControlAvatar>();
+
+            var control = new SerializedObject(jugador.AddComponent<ControlAvatar>());
+            var personajes = control.FindProperty("personajes");
+            personajes.arraySize = Fichas.Length;
+            for (int i = 0; i < Fichas.Length; i++)
+            {
+                var animador = CrearAvatar(Fichas[i], controladores[i], jugador.transform);
+                animador.gameObject.SetActive(i == 0);
+                var personaje = personajes.GetArrayElementAtIndex(i);
+                personaje.FindPropertyRelative("nombre").stringValue = Fichas[i].Nombre;
+                personaje.FindPropertyRelative("animador").objectReferenceValue = animador;
+                personaje.FindPropertyRelative("velocidadCaminar").floatValue = Fichas[i].Caminar;
+                personaje.FindPropertyRelative("velocidadCorrer").floatValue = Fichas[i].Correr;
+            }
+            control.ApplyModifiedPropertiesWithoutUndo();
             foreach (var t in jugador.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = 2;
+            ArmarVestidor.Agregar(jugador);
+            ArmarCuerpo.Agregar(jugador);
 
             // SaveAsPrefabAssetAndConnect devuelve el prefab guardado, no el objeto de la
             // escena: la cámara y ControlAvatar tienen que apuntar al de la escena.
             PrefabUtility.SaveAsPrefabAssetAndConnect(
                 jugador, Generado + "/Jugador.prefab", InteractionMode.AutomatedAction);
             return jugador;
+        }
+
+        static Animator CrearAvatar(Ficha ficha, AnimatorController controlador, Transform jugador)
+        {
+            var modelo = (GameObject)PrefabUtility.InstantiatePrefab(
+                AssetDatabase.LoadAssetAtPath<GameObject>(ficha.Modelo));
+            modelo.name = ficha.Nombre;
+            modelo.transform.SetParent(jugador, false);
+
+            var animador = modelo.GetComponent<Animator>();
+            if (animador == null) animador = modelo.AddComponent<Animator>();
+            // Unity 2022.3 importa el modelo con "Copy From Other" pero sin Animator ni Avatar
+            // (quizás porque el nodo de la malla se llama igual que la raíz). Se usa el Avatar
+            // de referencia, que es el mismo que tendría que haber copiado.
+            if (animador.avatar == null) animador.avatar = AvatarDe(ficha);
+            animador.runtimeAnimatorController = controlador;
+            animador.applyRootMotion = false;
+            if (animador.avatar == null || !animador.avatar.isHuman)
+                throw new Exception($"El avatar {ficha.Nombre} no quedó como humanoide.");
+
+            // Se mide la malla en su pose original: los bounds del renderer dan de más.
+            var piel = modelo.GetComponentInChildren<SkinnedMeshRenderer>();
+            float alto = Mathf.Abs(piel.transform.TransformVector(piel.sharedMesh.bounds.size).y);
+            Debug.Log($"[RoyalGames] Altura de {ficha.Nombre}: {alto:0.00} m");
+            if (alto < 1.6f || alto > 1.9f)
+                throw new Exception($"La altura de {ficha.Nombre} es {alto:0.00} m y debería ser cercana a 1,75 m.");
+            return animador;
         }
 
         static Camera CrearCamara(Transform jugador)
@@ -419,7 +486,7 @@ namespace RoyalGames.Mundo.EditorTools
             marco.SetParent(lienzo.transform, false);
             marco.anchorMin = marco.anchorMax = marco.pivot = Vector2.zero;
             marco.anchoredPosition = new Vector2(20f, 20f);
-            marco.sizeDelta = new Vector2(330f, 158f);
+            marco.sizeDelta = new Vector2(330f, 226f);
 
             var texto = new GameObject("Texto").AddComponent<Text>();
             texto.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -432,6 +499,9 @@ namespace RoyalGames.Mundo.EditorTools
                 "<b>Shift</b>  correr\n" +
                 "<b>H</b>  saludar\n" +
                 "<b>B</b>  bailar o parar\n" +
+                "<b>C</b>  cambiar entre mujer y hombre\n" +
+                "<b>V</b>  poner o sacar la corona\n" +
+                "<b>P</b>  panel para cambiar el cuerpo\n" +
                 "<b>Arrastrar el mouse</b>  girar la cámara\n" +
                 "<b>Rueda</b>  acercar o alejar";
             var caja = texto.rectTransform;
