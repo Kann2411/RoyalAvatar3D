@@ -120,6 +120,8 @@ namespace RoyalGames.Mundo.EditorTools
             if (conMalla) ArmarCuerpo.PrepararModelo(importador);
             // Los huesos quedan expuestos para poder colgarles prendas y accesorios.
             importador.optimizeGameObjects = false;
+            // El vestidor recorta en el juego la piel que queda debajo de la ropa.
+            importador.isReadable = conMalla;
             importador.materialImportMode = conMalla
                 ? ModelImporterMaterialImportMode.ImportViaMaterialDescription
                 : ModelImporterMaterialImportMode.None;
@@ -486,7 +488,7 @@ namespace RoyalGames.Mundo.EditorTools
             marco.SetParent(lienzo.transform, false);
             marco.anchorMin = marco.anchorMax = marco.pivot = Vector2.zero;
             marco.anchoredPosition = new Vector2(20f, 20f);
-            marco.sizeDelta = new Vector2(330f, 226f);
+            marco.sizeDelta = new Vector2(330f, 338f);
 
             var texto = new GameObject("Texto").AddComponent<Text>();
             texto.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -501,6 +503,11 @@ namespace RoyalGames.Mundo.EditorTools
                 "<b>B</b>  bailar o parar\n" +
                 "<b>C</b>  cambiar entre mujer y hombre\n" +
                 "<b>V</b>  poner o sacar la corona\n" +
+                "<b>R</b>  poner o sacar la remera\n" +
+                "<b>T</b>  poner o sacar el pantalón\n" +
+                "<b>Z</b>  poner o sacar las zapatillas\n" +
+                "<b>L</b>  cambiar el peinado\n" +
+                "<b>K</b>  cambiar el color del pelo\n" +
                 "<b>P</b>  panel para cambiar el cuerpo\n" +
                 "<b>Arrastrar el mouse</b>  girar la cámara\n" +
                 "<b>Rueda</b>  acercar o alejar";

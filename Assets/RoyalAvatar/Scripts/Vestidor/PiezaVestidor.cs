@@ -1,3 +1,5 @@
+using System;
+using System.Linq;
 using UnityEngine;
 
 namespace RoyalGames.Mundo
@@ -13,19 +15,38 @@ namespace RoyalGames.Mundo
         Piernas,
         Pies,
         ManoDerecha,
-        ManoIzquierda
+        ManoIzquierda,
+        // Al final: las piezas guardan la ranura por número.
+        Pelo
     }
 
-    /// <summary>Cómo se calza una pieza rígida sobre el cuerpo.</summary>
+    /// <summary>Cómo se sujeta una pieza al cuerpo.</summary>
     public enum Ancla
     {
         // Rodea la cabeza a cierta profundidad desde la coronilla: coronas, gorros, vinchas.
-        Coronilla
+        Coronilla,
+        // Se dobla con el cuerpo y sigue sus formas: remeras, pantalones, medias. También el pelo.
+        Tela
+    }
+
+    /// <summary>
+    /// Una pieza de tela ya preparada para el cuerpo de un personaje. La genera ArmarVestidor:
+    /// usa los mismos huesos, en el mismo orden, que la malla del cuerpo.
+    /// </summary>
+    [Serializable]
+    public class TelaPersonaje
+    {
+        public string personaje;
+        public Mesh malla;
+        public Material[] materiales;
+        // Vértices del cuerpo que la tela tapa del todo (el pelo no tapa ninguno). No se dibujan, así la piel no la atraviesa.
+        [HideInInspector] public int[] tapados;
     }
 
     /// <summary>
     /// Una prenda o accesorio 3D del vestidor. Las piezas rígidas se cuelgan de un hueso y se
     /// ajustan solas a la medida de cada cabeza, así que un mismo modelo sirve para hombre y mujer.
+    /// Las de tela tienen una malla por personaje.
     /// </summary>
     [CreateAssetMenu(menuName = "RoyalGames/Pieza del vestidor")]
     public class PiezaVestidor : ScriptableObject
@@ -45,5 +66,12 @@ namespace RoyalGames.Mundo
         public float holgura = 0.004f;
         [Tooltip("Grados que se inclina hacia atrás: el frente queda un poco más alto.")]
         public float inclinacion = 5f;
+        [Tooltip("El pelo se aplasta debajo de la pieza: gorros y coronas. No hace falta en una vincha.")]
+        public bool aplastaPelo = true;
+
+        [Header("Tela")]
+        public TelaPersonaje[] telas = Array.Empty<TelaPersonaje>();
+
+        public TelaPersonaje TelaDe(string personaje) => telas.FirstOrDefault(t => t.personaje == personaje);
     }
 }

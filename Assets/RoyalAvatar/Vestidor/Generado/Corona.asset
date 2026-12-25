@@ -20,3 +20,5 @@ MonoBehaviour:
   hundimiento: 0.06
   holgura: 0.004
   inclinacion: 5
+  aplastaPelo: 1
+  telas: []

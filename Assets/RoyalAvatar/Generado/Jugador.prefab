@@ -101,7 +101,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d185dc3a482c88408f4ff6deff68887, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pieza: {fileID: 11400000, guid: f5dd91d098c9e6b4db0a88453b179aa6, type: 2}
+  corona: {fileID: 11400000, guid: f5dd91d098c9e6b4db0a88453b179aa6, type: 2}
+  remera: {fileID: 11400000, guid: f08e54aab5aaa7f4ba65556e5580d6ee, type: 2}
+  pantalon: {fileID: 11400000, guid: 90f8b1b72ce1bce46823c7aaf9672b48, type: 2}
+  zapatillas: {fileID: 11400000, guid: 2d667b95e6d36414ca08c2ccbd1ae4c5, type: 2}
+  peinados:
+  - {fileID: 11400000, guid: 158e19a16ade9344c8a40b696f793a58, type: 2}
+  - {fileID: 11400000, guid: aac0249336c73fb44bdf39080fce6c3a, type: 2}
+  coloresPelo:
+  - {r: 0.47843137, g: 0.2901961, b: 0.1882353, a: 1}
+  - {r: 0.2901961, g: 0.19607843, b: 0.13725491, a: 1}
+  - {r: 0.11764706, g: 0.101960786, b: 0.10980392, a: 1}
+  - {r: 0.8509804, g: 0.68235296, b: 0.4, a: 1}
+  - {r: 0.65882355, g: 0.28235295, b: 0.16470589, a: 1}
+  - {r: 0.9490196, g: 0.9411765, b: 0.9254902, a: 1}
+  - {r: 0.8784314, g: 0.48235294, b: 0.65882355, a: 1}
+  - {r: 0.24705882, g: 0.38431373, b: 0.76862746, a: 1}
 --- !u!114 &966320507417440234
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -573,6 +588,14 @@ MonoBehaviour:
     - {x: -0.00020071119, y: -0.0011869781, z: 0.11566307, w: 0.11666745}
     - {x: 0.00031547248, y: 0.0005295314, z: 0.11630858, w: 0.11637002}
   huesoCabeza: {fileID: 4841416854854059912}
+  personaje: Hombre
+  piel: {fileID: 6937676833502225668}
+  porDefecto:
+  - {fileID: 11400000, guid: f08e54aab5aaa7f4ba65556e5580d6ee, type: 2}
+  - {fileID: 11400000, guid: 90f8b1b72ce1bce46823c7aaf9672b48, type: 2}
+  - {fileID: 11400000, guid: 2d667b95e6d36414ca08c2ccbd1ae4c5, type: 2}
+  - {fileID: 11400000, guid: 158e19a16ade9344c8a40b696f793a58, type: 2}
+  colorPelo: {r: 0.2901961, g: 0.19607843, b: 0.13725491, a: 1}
 --- !u!114 &7315313097543147556
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1051,6 +1074,14 @@ MonoBehaviour:
     - {x: -0.000053625554, y: 0.0067548975, z: 0.11703776, w: 0.12072679}
     - {x: 0.000044696033, y: 0.0052538253, z: 0.117693625, w: 0.11922571}
   huesoCabeza: {fileID: 7898488687767798301}
+  personaje: Mujer
+  piel: {fileID: 1887993224179824406}
+  porDefecto:
+  - {fileID: 11400000, guid: f08e54aab5aaa7f4ba65556e5580d6ee, type: 2}
+  - {fileID: 11400000, guid: 90f8b1b72ce1bce46823c7aaf9672b48, type: 2}
+  - {fileID: 11400000, guid: 2d667b95e6d36414ca08c2ccbd1ae4c5, type: 2}
+  - {fileID: 11400000, guid: aac0249336c73fb44bdf39080fce6c3a, type: 2}
+  colorPelo: {r: 0.47843137, g: 0.2901961, b: 0.1882353, a: 1}
 --- !u!114 &5561285382396585965
 MonoBehaviour:
   m_ObjectHideFlags: 0
