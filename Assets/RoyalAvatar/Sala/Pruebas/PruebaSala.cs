@@ -194,6 +194,73 @@ namespace RoyalGames.Mundo.Pruebas
             camara.enabled = true;
         }
 
+        [UnityTest]
+        public IEnumerator LaCamaraNoSaleDeLaSala()
+        {
+            // Con la cámara inclinada al máximo y alejada del todo, en cada encuadre,
+            // la cámara tiene que quedar abajo del techo y adentro de la pared.
+            var cabeza = Animador.GetBoneTransform(HumanBodyBones.Head);
+            string[] nombres = { "cuerpo", "cara", "pies" };
+            for (int encuadre = 0; encuadre < 3; encuadre++)
+            {
+                camara.Usar(encuadre);
+                yield return null;
+                // Arrastrar hacia abajo inclina la cámara hacia arriba.
+                camara.Arrastre(new Vector2(0f, -2000f), true);
+                camara.Acercar(-40f);
+                yield return new WaitForSeconds(2f);
+
+                var donde = ojo.transform.position;
+                float radio = new Vector2(donde.x, donde.z).magnitude;
+                Debug.Log($"[RoyalGames] Zoom al máximo en {nombres[encuadre]}: altura {donde.y:0.00} m, a {radio:0.00} m del centro");
+                Assert.LessOrEqual(donde.y, camara.AlturaMaxima + 0.02f, $"En {nombres[encuadre]} la cámara sube hasta {donde.y:0.00} m, cerca del techo");
+                Assert.LessOrEqual(radio, camara.RadioSala + 0.02f, $"En {nombres[encuadre]} la cámara se va a {radio:0.00} m, contra la pared");
+                // En Pies la cámara mira los pies: la cabeza puede quedar justo en el borde.
+                var mira = encuadre == 2 ? Animador.GetBoneTransform(HumanBodyBones.LeftToes) : cabeza;
+                Visible(mira.position, $"lo que encuadra {nombres[encuadre]} con el zoom al máximo");
+                Capturar("Mujer", $"10-zoom-maximo-{nombres[encuadre]}");
+
+                // Acercar tiene que responder enseguida, sin clics perdidos.
+                float antes = Vector3.Distance(donde, mira.position);
+                camara.Acercar(1f);
+                yield return new WaitForSeconds(0.6f);
+                Assert.Less(Vector3.Distance(ojo.transform.position, mira.position), antes - 0.15f, $"En {nombres[encuadre]} el primer paso de la rueda no acercó");
+            }
+            camara.Usar(0);
+            yield return new WaitForSeconds(1.5f);
+        }
+
+        [UnityTest]
+        public IEnumerator GirarALosCostadosNoInclina()
+        {
+            camara.Usar(0);
+            yield return new WaitForSeconds(1f);
+            float inclinacion = camara.InclinacionObjetivo;
+            float giro = camara.GiroAvatar;
+
+            // Un arrastre a la derecha con la mano algo torcida, como pasa siempre con el mouse.
+            camara.Arrastre(new Vector2(6f, -3f), true);
+            for (int i = 0; i < 30; i++)
+            {
+                camara.Arrastre(new Vector2(10f, -4f));
+                yield return null;
+            }
+            Assert.AreEqual(inclinacion, camara.InclinacionObjetivo, 0.001f, "Girar a los costados inclinó la cámara");
+            Assert.Greater(camara.GiroAvatar - giro, 60f, "El avatar no giró");
+
+            // Un arrastre vertical sigue inclinando, y no gira al avatar.
+            float giroAntes = camara.GiroAvatar;
+            camara.Arrastre(new Vector2(1f, -12f), true);
+            camara.Arrastre(new Vector2(2f, -20f));
+            Assert.Greater(camara.InclinacionObjetivo, inclinacion + 1f, "Arrastrar hacia abajo ya no inclina");
+            Assert.AreEqual(giroAntes, camara.GiroAvatar, 0.001f, "Inclinar giró al avatar");
+
+            yield return new WaitForSeconds(1f);
+            camara.GirarAvatar(giro - camara.GiroAvatar);
+            camara.Usar(0);
+            yield return new WaitForSeconds(1.5f);
+        }
+
         Vector3 Visible(Vector3 punto, string que)
         {
             var v = ojo.WorldToViewportPoint(punto);

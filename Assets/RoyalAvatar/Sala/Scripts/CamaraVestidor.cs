@@ -7,8 +7,10 @@ namespace RoyalGames.Mundo
     /// <summary>
     /// Cámara del vestidor: mira al avatar desde el frente y los costados, nunca desde atrás,
     /// así la sala solo necesita la mitad de atrás. Para ver la espalda se gira el avatar.
-    /// Arrastrar a los costados gira el avatar; arriba y abajo inclina la cámara;
-    /// el botón derecho la mueve hacia los costados; la rueda o dos dedos acercan.
+    /// Arrastrar a los costados gira el avatar; arriba y abajo inclina la cámara. Cada arrastre
+    /// elige uno de los dos según hacia dónde arranca, así girar no inclina sin querer.
+    /// El botón derecho la mueve hacia los costados; la rueda o dos dedos acercan.
+    /// La cámara nunca sale de la sala: ni por encima del techo ni detrás de la pared.
     /// </summary>
     public class CamaraVestidor : MonoBehaviour
     {
@@ -37,6 +39,15 @@ namespace RoyalGames.Mundo
         [SerializeField] float suavizado = 0.18f;
         // Vuelve sola al frente cuando no se la mueve.
         [SerializeField] float regresoAlFrente = 0.35f;
+        // Píxeles que hay que mover antes de decidir si el arrastre gira o inclina.
+        [SerializeField] float umbralArrastre = 8f;
+        // Hasta dónde puede ir la cámara: altura máxima (el techo está a 4,2 m) y distancia
+        // máxima al centro de la sala (la pared está a 5 m).
+        [SerializeField] float alturaMaxima = 3.6f;
+        [SerializeField] float radioSala = 4.6f;
+        [SerializeField] Vector3 centroSala = Vector3.zero;
+
+        enum Eje { SinDecidir, Girar, Inclinar }
 
         /// <summary>Partes de la pantalla donde el mouse maneja un menú y no la cámara.</summary>
         public static Func<Vector2, bool> TapaPantalla;
@@ -47,12 +58,17 @@ namespace RoyalGames.Mundo
         float costadoObjetivo, inclinacionObjetivo, distanciaObjetivo;
         float giroAvatar, vGiroAvatar, inercia;
         bool arrastrando;
+        Eje eje;
+        Vector2 recorrido;
         float ultimaPellizco = -1f;
 
         public Transform Objetivo { get => objetivo; set => objetivo = value; }
         public Encuadre[] Encuadres => encuadres;
         public int Actual => actual;
         public float GiroAvatar => giroAvatar;
+        public float InclinacionObjetivo => inclinacionObjetivo;
+        public float AlturaMaxima => alturaMaxima;
+        public float RadioSala => radioSala;
 
         void Start()
         {
@@ -75,6 +91,24 @@ namespace RoyalGames.Mundo
 
         /// <summary>Gira el avatar sobre la tarima, en grados (positivo = hacia su izquierda).</summary>
         public void GirarAvatar(float grados) => giroAvatar += grados;
+
+        /// <summary>Lo mismo que la rueda del mouse: positivo acerca, negativo aleja.</summary>
+        public void Acercar(float pasos)
+        {
+            // Primero el tope: si se inclinó la cámara cerca del techo, el zoom arranca desde donde está.
+            TopeDeZoom();
+            distanciaObjetivo -= pasos * 0.35f;
+            Limitar();
+            TopeDeZoom();
+        }
+
+        /// <summary>Un arrastre con el mouse o un dedo, en píxeles. Empieza uno nuevo si se pide.</summary>
+        public void Arrastre(Vector2 pixeles, bool nuevo = false)
+        {
+            if (nuevo) EmpezarArrastre();
+            Arrastrar(pixeles);
+            Limitar();
+        }
 
         void LateUpdate()
         {
@@ -128,7 +162,9 @@ namespace RoyalGames.Mundo
         {
             var foco = objetivo.position + Vector3.up * altura;
             var rotacion = Quaternion.Euler(inclinacion, 180f + costado, 0f);
-            transform.SetPositionAndRotation(foco - rotacion * Vector3.forward * distancia, rotacion);
+            // El suavizado puede quedarse atrás un momento: el tope se aplica también acá.
+            float d = Mathf.Min(distancia, DistanciaMaxima(inclinacion, costado, foco));
+            transform.SetPositionAndRotation(foco - rotacion * Vector3.forward * d, rotacion);
         }
 
         void LeerEntrada()
@@ -141,17 +177,21 @@ namespace RoyalGames.Mundo
             var punto = mouse.position.ReadValue();
             bool tapado = TapaPantalla != null && TapaPantalla(punto);
 
-            if (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame) arrastrando = !tapado;
+            if (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame)
+            {
+                arrastrando = !tapado;
+                EmpezarArrastre();
+            }
             if (!mouse.leftButton.isPressed && !mouse.rightButton.isPressed) arrastrando = false;
 
             if (arrastrando)
             {
-                var d = mouse.delta.ReadValue() * gradosPorPixel;
-                if (mouse.rightButton.isPressed) Costado(d.x);
+                var d = mouse.delta.ReadValue();
+                if (mouse.rightButton.isPressed) Costado(d.x * gradosPorPixel);
                 else Arrastrar(d);
             }
-            if (!tapado)
-                distanciaObjetivo -= Mathf.Clamp(mouse.scroll.ReadValue().y, -1f, 1f) * 0.35f;
+            float rueda = tapado ? 0f : mouse.scroll.ReadValue().y;
+            if (rueda != 0f) Acercar(Mathf.Clamp(rueda, -1f, 1f));
 
             var teclado = Keyboard.current;
             if (teclado != null)
@@ -165,11 +205,39 @@ namespace RoyalGames.Mundo
             Limitar();
         }
 
-        void Arrastrar(Vector2 d)
+        void EmpezarArrastre()
         {
-            giroAvatar += d.x;
-            inercia = d.x / Mathf.Max(Time.deltaTime, 0.001f);
-            inclinacionObjetivo -= d.y * 0.5f;
+            eje = Eje.SinDecidir;
+            recorrido = Vector2.zero;
+            inercia = 0f;
+        }
+
+        /// <summary>
+        /// Antes, cada arrastre giraba e inclinaba a la vez: al girar a los costados la mano
+        /// siempre se mueve un poco en vertical y la cámara terminaba subiendo. Ahora el
+        /// arrastre espera unos píxeles y se queda con un solo eje hasta que se suelta.
+        /// Hace falta ir bastante más en vertical que en horizontal para inclinar.
+        /// </summary>
+        void Arrastrar(Vector2 pixeles)
+        {
+            if (eje == Eje.SinDecidir)
+            {
+                recorrido += pixeles;
+                if (recorrido.magnitude < umbralArrastre) return;
+                eje = Mathf.Abs(recorrido.y) > Mathf.Abs(recorrido.x) * 1.5f ? Eje.Inclinar : Eje.Girar;
+                pixeles = recorrido;
+            }
+            var d = pixeles * gradosPorPixel;
+            if (eje == Eje.Girar)
+            {
+                giroAvatar += d.x;
+                inercia = d.x / Mathf.Max(Time.deltaTime, 0.001f);
+            }
+            else
+            {
+                inclinacionObjetivo -= d.y * 0.5f;
+                inercia = 0f;
+            }
         }
 
         void Costado(float grados) => costadoObjetivo += grados * 0.5f;
@@ -187,14 +255,17 @@ namespace RoyalGames.Mundo
             {
                 ultimaPellizco = -1f;
                 if (a.press.wasPressedThisFrame)
+                {
                     arrastrando = TapaPantalla == null || !TapaPantalla(a.position.ReadValue());
-                if (arrastrando) Arrastrar(a.delta.ReadValue() * gradosPorPixel);
+                    EmpezarArrastre();
+                }
+                if (arrastrando) Arrastrar(a.delta.ReadValue());
             }
             else
             {
                 // Dos dedos: pellizcar acerca o aleja.
                 float separacion = Vector2.Distance(a.position.ReadValue(), b.position.ReadValue());
-                if (ultimaPellizco > 0f) distanciaObjetivo -= (separacion - ultimaPellizco) * 0.01f;
+                if (ultimaPellizco > 0f) Acercar((separacion - ultimaPellizco) * 0.01f / 0.35f);
                 ultimaPellizco = separacion;
                 arrastrando = false;
             }
@@ -207,6 +278,39 @@ namespace RoyalGames.Mundo
             costadoObjetivo = Mathf.Clamp(costadoObjetivo, -maximoCostado, maximoCostado);
             inclinacionObjetivo = Mathf.Clamp(inclinacionObjetivo, limitesInclinacion.x, limitesInclinacion.y);
             distanciaObjetivo = Mathf.Clamp(distanciaObjetivo, limitesDistancia.x, limitesDistancia.y);
+        }
+
+        /// <summary>
+        /// Al alejar con la rueda o los dedos, el zoom se frena donde la cámara llegaría al techo
+        /// o a la pared, así acercar responde enseguida. Sin esto, en el encuadre Cara (mira a 1,6 m)
+        /// y con la cámara inclinada, alejar del todo la subía a 4,5 m, por encima del techo,
+        /// y se veía todo negro.
+        /// </summary>
+        void TopeDeZoom()
+        {
+            var foco = objetivo.position + Vector3.up * AlturaDeMira();
+            distanciaObjetivo = Mathf.Min(distanciaObjetivo, DistanciaMaxima(inclinacionObjetivo, costadoObjetivo, foco));
+        }
+
+        /// <summary>
+        /// Lo más lejos que puede ir la cámara desde el foco, en esa dirección, sin pasar
+        /// la altura máxima ni el radio de la sala.
+        /// </summary>
+        float DistanciaMaxima(float grados, float costadoGrados, Vector3 foco)
+        {
+            var atras = -(Quaternion.Euler(grados, 180f + costadoGrados, 0f) * Vector3.forward);
+            float maximo = limitesDistancia.y;
+            if (atras.y > 0.0001f) maximo = Mathf.Min(maximo, (alturaMaxima - foco.y) / atras.y);
+
+            // Dónde corta el rayo foco + atras * t al círculo de la pared (en el plano del piso).
+            var p = new Vector2(foco.x - centroSala.x, foco.z - centroSala.z);
+            var d = new Vector2(atras.x, atras.z);
+            float a = d.sqrMagnitude, b = 2f * Vector2.Dot(p, d), c = p.sqrMagnitude - radioSala * radioSala;
+            float discriminante = b * b - 4f * a * c;
+            if (a > 0.0001f && discriminante >= 0f)
+                maximo = Mathf.Min(maximo, (-b + Mathf.Sqrt(discriminante)) / (2f * a));
+
+            return Mathf.Max(limitesDistancia.x, maximo);
         }
     }
 }
