@@ -8,6 +8,7 @@
 *.csproj
 *.sln
 *.slnx
+*.log
 .vs/
 .idea/
 LEEME.md
