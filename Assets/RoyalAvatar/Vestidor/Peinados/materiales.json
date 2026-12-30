@@ -1,0 +1,34 @@
+{
+ "materiales": [
+  {
+   "nombre": "Coletero",
+   "color": [
+    0.12,
+    0.12,
+    0.13
+   ],
+   "brillo": 0.2,
+   "metal": 0
+  },
+  {
+   "nombre": "VinchaTela",
+   "color": [
+    0.13,
+    0.14,
+    0.24
+   ],
+   "brillo": 0.15,
+   "metal": 0
+  },
+  {
+   "nombre": "VinchaMetal",
+   "color": [
+    0.72,
+    0.74,
+    0.78
+   ],
+   "brillo": 0.65,
+   "metal": 0.45
+  }
+ ]
+}

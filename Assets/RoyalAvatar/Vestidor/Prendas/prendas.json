@@ -1,0 +1,60 @@
+{
+ "piezas": [
+  {
+   "nombre": "Bufanda",
+   "ranura": "Cuello"
+  },
+  {
+   "nombre": "Cadena1",
+   "ranura": "Cuello"
+  },
+  {
+   "nombre": "Cadena2",
+   "ranura": "Cuello"
+  },
+  {
+   "nombre": "Cadena3",
+   "ranura": "Cuello"
+  },
+  {
+   "nombre": "CamisaBlanca",
+   "ranura": "Torso"
+  },
+  {
+   "nombre": "CamisetaAcanalada",
+   "ranura": "Torso"
+  },
+  {
+   "nombre": "CamperaDorada",
+   "ranura": "Abrigo"
+  },
+  {
+   "nombre": "CamperaNegra",
+   "ranura": "Abrigo"
+  },
+  {
+   "nombre": "CamperaRayo",
+   "ranura": "Abrigo"
+  },
+  {
+   "nombre": "MusculosaNegra",
+   "ranura": "Torso"
+  },
+  {
+   "nombre": "MusculosaSonrisa",
+   "ranura": "Torso"
+  },
+  {
+   "nombre": "TopLila",
+   "ranura": "Torso"
+  },
+  {
+   "nombre": "TopPandas",
+   "ranura": "Torso"
+  },
+  {
+   "nombre": "TrajeSanta",
+   "ranura": "Abrigo"
+  }
+ ]
+}

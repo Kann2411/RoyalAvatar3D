@@ -199,13 +199,14 @@ namespace RoyalGames.Mundo.Pruebas
                 yield return null;
                 Assert.AreEqual(0f, Forma(pelo, VestidorAvatar.FormaBajoGorro), "El pelo quedó aplastado sin corona");
 
-                // La L pasa por corto, melena y sin pelo: se saltea la cabeza pelada para ver el otro peinado.
-                yield return Pulsar(Key.L);
-                yield return null;
-                if (vestidor.PiezaEn(Ranura.Pelo) == null)
+                // La L también pasa por los 26 peinados y por la cabeza pelada: acá se busca el otro básico (corto o
+                // melena). De los demás se ocupa TodosLosPeinadosCalzan.
+                for (int k = 0; k < 40; k++)
                 {
                     yield return Pulsar(Key.L);
                     yield return null;
+                    var pieza = vestidor.PiezaEn(Ranura.Pelo);
+                    if (pieza != null && !pieza.name.StartsWith("Pelo_")) break;
                 }
                 Assert.AreNotEqual(peinado, vestidor.PiezaEn(Ranura.Pelo).name, "La tecla L no cambió el peinado");
                 Assert.AreEqual(colorInicial, vestidor.ColorPelo);
@@ -235,6 +236,38 @@ namespace RoyalGames.Mundo.Pruebas
                 yield return new WaitForSeconds(0.8f);
                 Capturar($"h-bailar-{i}", 20f);
             }
+        }
+
+        /// <summary>La L recorre todos los peinados del personaje y cada uno calza con y sin corona.</summary>
+        [UnityTest]
+        public IEnumerator TodosLosPeinadosCalzan([ValueSource(nameof(Personajes))] string personaje)
+        {
+            avatar.Usar(Array.IndexOf(Personajes, personaje));
+            yield return new WaitForSeconds(0.5f);
+            var vestidor = avatar.Animador.GetComponent<VestidorAvatar>();
+            var vistos = new System.Collections.Generic.List<string>();
+            for (int i = 0; i < 40; i++)
+            {
+                yield return Pulsar(Key.L);
+                yield return null;
+                var pieza = vestidor.PiezaEn(Ranura.Pelo);
+                if (pieza == null) continue;
+                if (vistos.Contains(pieza.name)) break;
+                vistos.Add(pieza.name);
+                var pelo = vestidor.ObjetoEn(Ranura.Pelo).GetComponent<SkinnedMeshRenderer>();
+                // Las púas y las colas se separan más que un pelo corto.
+                RevisarTela(pelo, vestidor.Piel, pieza.name, 0.25f);
+                Capturar($"p-{pieza.name}-frente", 20f);
+                Capturar($"p-{pieza.name}-atras", 200f);
+                yield return Pulsar(Key.V);
+                yield return null;
+                Assert.AreEqual(100f, Forma(pelo, VestidorAvatar.FormaBajoGorro), $"{pieza.name}: la corona no aplasta el pelo");
+                RevisarPeloBajoCorona(pelo, Corona(), $"{personaje} {pieza.name}");
+                Capturar($"p-{pieza.name}-corona", 40f);
+                yield return Pulsar(Key.V);
+                yield return null;
+            }
+            Assert.AreEqual(personaje == "Mujer" ? 16 : 14, vistos.Count, "Peinados: " + string.Join(", ", vistos));
         }
 
         /// <summary>A la altura del aro, ningún mechón asoma por afuera.</summary>

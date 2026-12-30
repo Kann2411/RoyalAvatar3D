@@ -1,0 +1,464 @@
+{
+ "materiales": [
+  {
+   "nombre": "Barba",
+   "color": [
+    0.97,
+    0.97,
+    0.96
+   ],
+   "brillo": 0.1,
+   "metal": 0.0
+  },
+  {
+   "nombre": "BarbaBlanca",
+   "color": [
+    0.97,
+    0.97,
+    0.96
+   ],
+   "brillo": 0.1,
+   "metal": 0.0
+  },
+  {
+   "nombre": "CarameloRojo",
+   "color": [
+    0.86,
+    0.08,
+    0.12
+   ],
+   "brillo": 0.8,
+   "metal": 0.0
+  },
+  {
+   "nombre": "CarameloBlanco",
+   "color": [
+    0.98,
+    0.97,
+    0.95
+   ],
+   "brillo": 0.8,
+   "metal": 0.0
+  },
+  {
+   "nombre": "Oro",
+   "color": [
+    0.96,
+    0.74,
+    0.34
+   ],
+   "brillo": 0.62,
+   "metal": 0.45
+  },
+  {
+   "nombre": "Gema",
+   "color": [
+    0.62,
+    0.03,
+    0.07
+   ],
+   "brillo": 0.92,
+   "metal": 0.0
+  },
+  {
+   "nombre": "Terciopelo",
+   "color": [
+    0.55,
+    0.03,
+    0.08
+   ],
+   "brillo": 0.15,
+   "metal": 0.0
+  },
+  {
+   "nombre": "SantaPiel",
+   "color": [
+    0.97,
+    0.96,
+    0.94
+   ],
+   "brillo": 0.05,
+   "metal": 0.0
+  },
+  {
+   "nombre": "Acebo",
+   "color": [
+    0.08,
+    0.42,
+    0.14
+   ],
+   "brillo": 0.4,
+   "metal": 0.0
+  },
+  {
+   "nombre": "Baya",
+   "color": [
+    0.85,
+    0.05,
+    0.08
+   ],
+   "brillo": 0.7,
+   "metal": 0.0
+  },
+  {
+   "nombre": "RenoMarron",
+   "color": [
+    0.45,
+    0.24,
+    0.12
+   ],
+   "brillo": 0.3,
+   "metal": 0.0
+  },
+  {
+   "nombre": "RenoVincha",
+   "color": [
+    0.32,
+    0.17,
+    0.08
+   ],
+   "brillo": 0.35,
+   "metal": 0.0
+  },
+  {
+   "nombre": "LenteMarron",
+   "color": [
+    0.25,
+    0.14,
+    0.08
+   ],
+   "brillo": 0.9,
+   "metal": 0.0
+  },
+  {
+   "nombre": "MarcoNegro",
+   "color": [
+    0.05,
+    0.05,
+    0.06
+   ],
+   "brillo": 0.6,
+   "metal": 0.0
+  },
+  {
+   "nombre": "LenteNegro",
+   "color": [
+    0.04,
+    0.04,
+    0.05
+   ],
+   "brillo": 0.95,
+   "metal": 0.0
+  },
+  {
+   "nombre": "GorraNegro",
+   "color": [
+    0.06,
+    0.06,
+    0.07
+   ],
+   "brillo": 0.25,
+   "metal": 0.0
+  },
+  {
+   "nombre": "GorraSnap_amarilla",
+   "color": [
+    0.98,
+    0.8,
+    0.12
+   ],
+   "brillo": 0.2,
+   "metal": 0.0
+  },
+  {
+   "nombre": "Plata",
+   "color": [
+    0.8,
+    0.8,
+    0.82
+   ],
+   "brillo": 0.7,
+   "metal": 0.6
+  },
+  {
+   "nombre": "GorraSnap_blanca",
+   "color": [
+    0.95,
+    0.95,
+    0.93
+   ],
+   "brillo": 0.2,
+   "metal": 0.0
+  },
+  {
+   "nombre": "GorraSnap_negra",
+   "color": [
+    0.07,
+    0.07,
+    0.08
+   ],
+   "brillo": 0.2,
+   "metal": 0.0
+  },
+  {
+   "nombre": "GorraSnap_roja",
+   "color": [
+    0.8,
+    0.1,
+    0.1
+   ],
+   "brillo": 0.2,
+   "metal": 0.0
+  },
+  {
+   "nombre": "GorraBlanco",
+   "color": [
+    0.95,
+    0.95,
+    0.93
+   ],
+   "brillo": 0.2,
+   "metal": 0.0
+  },
+  {
+   "nombre": "GorraGris",
+   "color": [
+    0.45,
+    0.46,
+    0.48
+   ],
+   "brillo": 0.25,
+   "metal": 0.0
+  },
+  {
+   "nombre": "Gorrito_azul",
+   "color": [
+    0.15,
+    0.35,
+    0.8
+   ],
+   "brillo": 0.05,
+   "metal": 0.0
+  },
+  {
+   "nombre": "Gorrito_gris",
+   "color": [
+    0.55,
+    0.56,
+    0.58
+   ],
+   "brillo": 0.05,
+   "metal": 0.0
+  },
+  {
+   "nombre": "Gorrito_negro",
+   "color": [
+    0.08,
+    0.08,
+    0.09
+   ],
+   "brillo": 0.05,
+   "metal": 0.0
+  },
+  {
+   "nombre": "Gorrito_rojo",
+   "color": [
+    0.8,
+    0.1,
+    0.1
+   ],
+   "brillo": 0.05,
+   "metal": 0.0
+  },
+  {
+   "nombre": "Gorrito_rosa",
+   "color": [
+    0.95,
+    0.55,
+    0.72
+   ],
+   "brillo": 0.05,
+   "metal": 0.0
+  },
+  {
+   "nombre": "DuendeVerde",
+   "color": [
+    0.16,
+    0.56,
+    0.18
+   ],
+   "brillo": 0.15,
+   "metal": 0.0
+  },
+  {
+   "nombre": "DuendeRojo",
+   "color": [
+    0.8,
+    0.12,
+    0.1
+   ],
+   "brillo": 0.15,
+   "metal": 0.0
+  },
+  {
+   "nombre": "DuendeAmarillo",
+   "color": [
+    0.98,
+    0.78,
+    0.15
+   ],
+   "brillo": 0.15,
+   "metal": 0.0
+  },
+  {
+   "nombre": "SantaRojo",
+   "color": [
+    0.78,
+    0.07,
+    0.09
+   ],
+   "brillo": 0.25,
+   "metal": 0.0
+  },
+  {
+   "nombre": "CopoHielo",
+   "color": [
+    0.8,
+    0.93,
+    1.0
+   ],
+   "brillo": 0.6,
+   "metal": 0.0
+  },
+  {
+   "nombre": "LenteCeleste",
+   "color": [
+    0.55,
+    0.8,
+    0.98
+   ],
+   "brillo": 0.85,
+   "metal": 0.0
+  },
+  {
+   "nombre": "MonoRojo",
+   "color": [
+    0.85,
+    0.12,
+    0.12
+   ],
+   "brillo": 0.3,
+   "metal": 0.0
+  },
+  {
+   "nombre": "LenteRojo",
+   "color": [
+    0.8,
+    0.08,
+    0.1
+   ],
+   "brillo": 0.85,
+   "metal": 0.0
+  },
+  {
+   "nombre": "MascaraMarfil",
+   "color": [
+    0.96,
+    0.93,
+    0.85
+   ],
+   "brillo": 0.35,
+   "metal": 0.0
+  },
+  {
+   "nombre": "MascaraNegro",
+   "color": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "brillo": 0.4,
+   "metal": 0.0
+  },
+  {
+   "nombre": "MascaraRosa",
+   "color": [
+    0.93,
+    0.55,
+    0.58
+   ],
+   "brillo": 0.3,
+   "metal": 0.0
+  },
+  {
+   "nombre": "PayasoBlanco",
+   "color": [
+    0.97,
+    0.97,
+    0.96
+   ],
+   "brillo": 0.3,
+   "metal": 0.0
+  },
+  {
+   "nombre": "PayasoRojo",
+   "color": [
+    0.86,
+    0.08,
+    0.1
+   ],
+   "brillo": 0.5,
+   "metal": 0.0
+  },
+  {
+   "nombre": "Piel",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "brillo": 0.2,
+   "metal": 0.0
+  },
+  {
+   "nombre": "OrejeraRojo",
+   "color": [
+    0.78,
+    0.07,
+    0.09
+   ],
+   "brillo": 0.3,
+   "metal": 0.0
+  },
+  {
+   "nombre": "OrejeraVerde",
+   "color": [
+    0.1,
+    0.5,
+    0.2
+   ],
+   "brillo": 0.4,
+   "metal": 0.0
+  },
+  {
+   "nombre": "SombreroNegro",
+   "color": [
+    0.08,
+    0.08,
+    0.09
+   ],
+   "brillo": 0.25,
+   "metal": 0.0
+  },
+  {
+   "nombre": "SombreroCinta",
+   "color": [
+    0.02,
+    0.02,
+    0.025
+   ],
+   "brillo": 0.5,
+   "metal": 0.0
+  }
+ ]
+}

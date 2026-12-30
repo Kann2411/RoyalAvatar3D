@@ -19,6 +19,8 @@ namespace RoyalGames.Mundo
         static readonly int ParamBailando = Animator.StringToHash("Bailando");
 
         const float AltoReferencia = 720f;
+        // Con más prendas que esto en una ranura (las remeras), el menú muestra una fila con flechas.
+        const int MaximoBotones = 4;
         static readonly Rect Caja = new Rect(12f, 12f, 230f, 0f);
 
         ControlAvatar control;
@@ -79,7 +81,7 @@ namespace RoyalGames.Mundo
             bool poner = !Puesta(pieza);
             foreach (var vestidor in GetComponentsInChildren<VestidorAvatar>(true))
             {
-                if (poner) vestidor.Poner(pieza);
+                if (poner) { if (vestidor.PuedePoner(pieza)) vestidor.Poner(pieza); }
                 else if (vestidor.PiezaEn(pieza.ranura) == pieza) vestidor.Quitar(pieza.ranura);
             }
         }
@@ -90,7 +92,24 @@ namespace RoyalGames.Mundo
 
         Rect Zona() => new Rect(Caja.x, Caja.y, Caja.width, AltoMenu());
 
-        float AltoMenu() => 300f + 34f * Mathf.CeilToInt(piezas.Length / 2f);
+        float AltoMenu() => 300f + 34f * Grupos().Sum(g => g.Length > MaximoBotones ? 1 : Mathf.CeilToInt(g.Length / 2f));
+
+        /// <summary>Las prendas que se puede poner el personaje que se ve, por ranura.</summary>
+        PiezaVestidor[][] Grupos()
+        {
+            var vestidor = control != null && control.Animador != null ? control.Animador.GetComponent<VestidorAvatar>() : null;
+            return piezas.Where(p => p != null && (vestidor == null || vestidor.PuedePoner(p)))
+                .GroupBy(p => p.ranura).Select(g => g.ToArray()).ToArray();
+        }
+
+        /// <summary>Pone la prenda anterior o siguiente de la ranura (con paso -1 o 1).</summary>
+        public void Recorrer(PiezaVestidor[] grupo, int paso)
+        {
+            int actual = System.Array.FindIndex(grupo, Puesta);
+            if (actual < 0) actual = paso > 0 ? -1 : 0;
+            var pieza = grupo[(actual + paso + grupo.Length) % grupo.Length];
+            if (!Puesta(pieza)) Alternar(pieza);
+        }
 
         /// <summary>Dice si un punto de la pantalla (en píxeles, Y hacia arriba) cae sobre el menú o el panel del cuerpo.</summary>
         public bool Tapa(Vector2 pantalla)
@@ -126,12 +145,26 @@ namespace RoyalGames.Mundo
 
             GUILayout.Label("Prendas", etiqueta);
             if (piezas.Length == 0) GUILayout.Label("Todavía no hay prendas 3D.", nota);
-            for (int i = 0; i < piezas.Length; i += 2)
+            foreach (var grupo in Grupos())
             {
-                GUILayout.BeginHorizontal();
-                foreach (var pieza in piezas.Skip(i).Take(2))
-                    if (GUILayout.Button(pieza.name, Puesta(pieza) ? botonActivo : boton)) Alternar(pieza);
-                GUILayout.EndHorizontal();
+                if (grupo.Length > MaximoBotones)
+                {
+                    var puesta = grupo.FirstOrDefault(Puesta);
+                    GUILayout.BeginHorizontal();
+                    if (GUILayout.Button("<", boton, GUILayout.Width(30f))) Recorrer(grupo, -1);
+                    if (GUILayout.Button(puesta != null ? puesta.name : grupo[0].ranura.ToString(), puesta != null ? botonActivo : boton))
+                        Alternar(puesta ?? grupo[0]);
+                    if (GUILayout.Button(">", boton, GUILayout.Width(30f))) Recorrer(grupo, 1);
+                    GUILayout.EndHorizontal();
+                    continue;
+                }
+                for (int i = 0; i < grupo.Length; i += 2)
+                {
+                    GUILayout.BeginHorizontal();
+                    foreach (var pieza in grupo.Skip(i).Take(2))
+                        if (GUILayout.Button(pieza.name, Puesta(pieza) ? botonActivo : boton)) Alternar(pieza);
+                    GUILayout.EndHorizontal();
+                }
             }
 
             GUILayout.Label("Gestos", etiqueta);

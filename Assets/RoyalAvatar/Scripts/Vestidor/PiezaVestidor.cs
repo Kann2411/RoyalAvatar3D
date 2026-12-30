@@ -16,8 +16,13 @@ namespace RoyalGames.Mundo
         Pies,
         ManoDerecha,
         ManoIzquierda,
-        // Al final: las piezas guardan la ranura por número.
-        Pelo
+        // Las nuevas van siempre al final: las piezas guardan la ranura por número.
+        Pelo,
+        Barba,
+        // Lo que va en la boca, como el bastón de caramelo.
+        Boca,
+        // Camperas y sacos: van encima de la remera.
+        Abrigo
     }
 
     /// <summary>Cómo se sujeta una pieza al cuerpo.</summary>
@@ -73,5 +78,11 @@ namespace RoyalGames.Mundo
         public TelaPersonaje[] telas = Array.Empty<TelaPersonaje>();
 
         public TelaPersonaje TelaDe(string personaje) => telas.FirstOrDefault(t => t.personaje == personaje);
+
+        /// <summary>
+        /// Si el personaje se la puede poner. Las piezas rígidas les van a todos; una tela, solo a los que
+        /// tienen versión (las remeras de hombre y de mujer del vestidor 2D son distintas).
+        /// </summary>
+        public bool SirveA(string personaje) => ancla != Ancla.Tela || TelaDe(personaje) != null;
     }
 }

@@ -1,0 +1,284 @@
+{
+ "materiales": [
+  {
+   "nombre": "Bufanda",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brillo": 0.1,
+   "metal": 0
+  },
+  {
+   "nombre": "Plata",
+   "color": [
+    0.902,
+    0.91,
+    0.933
+   ],
+   "brillo": 0.7,
+   "metal": 0.45
+  },
+  {
+   "nombre": "Oro",
+   "color": [
+    0.961,
+    0.741,
+    0.341
+   ],
+   "brillo": 0.62,
+   "metal": 0.45
+  },
+  {
+   "nombre": "CamisaBlanca",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brillo": 0.1,
+   "metal": 0
+  },
+  {
+   "nombre": "CamisaBlancaBorde",
+   "color": [
+    0.898,
+    0.898,
+    0.886
+   ],
+   "brillo": 0.1,
+   "metal": 0
+  },
+  {
+   "nombre": "CamisetaAcanalada",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brillo": 0.1,
+   "metal": 0
+  },
+  {
+   "nombre": "CamisetaAcanaladaBorde",
+   "color": [
+    0.204,
+    0.204,
+    0.216
+   ],
+   "brillo": 0.1,
+   "metal": 0
+  },
+  {
+   "nombre": "CamperaDorada",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brillo": 0.1,
+   "metal": 0
+  },
+  {
+   "nombre": "CamperaDoradaBorde",
+   "color": [
+    0.082,
+    0.082,
+    0.082
+   ],
+   "brillo": 0.1,
+   "metal": 0
+  },
+  {
+   "nombre": "CamperaDoradaCierre",
+   "color": [
+    0.839,
+    0.659,
+    0.251
+   ],
+   "brillo": 0.55,
+   "metal": 0.45
+  },
+  {
+   "nombre": "CamperaNegra",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brillo": 0.1,
+   "metal": 0
+  },
+  {
+   "nombre": "CamperaNegraBorde",
+   "color": [
+    0.102,
+    0.102,
+    0.11
+   ],
+   "brillo": 0.1,
+   "metal": 0
+  },
+  {
+   "nombre": "CamperaNegraCierre",
+   "color": [
+    0.165,
+    0.165,
+    0.173
+   ],
+   "brillo": 0.2,
+   "metal": 0
+  },
+  {
+   "nombre": "CamperaRayo",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brillo": 0.1,
+   "metal": 0
+  },
+  {
+   "nombre": "CamperaRayoBorde",
+   "color": [
+    0.082,
+    0.082,
+    0.082
+   ],
+   "brillo": 0.1,
+   "metal": 0
+  },
+  {
+   "nombre": "CamperaRayoCierre",
+   "color": [
+    0.118,
+    0.314,
+    0.824
+   ],
+   "brillo": 0.3,
+   "metal": 0
+  },
+  {
+   "nombre": "MusculosaNegra",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brillo": 0.1,
+   "metal": 0
+  },
+  {
+   "nombre": "MusculosaNegraBorde",
+   "color": [
+    0.118,
+    0.118,
+    0.122
+   ],
+   "brillo": 0.1,
+   "metal": 0
+  },
+  {
+   "nombre": "MusculosaSonrisa",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brillo": 0.1,
+   "metal": 0
+  },
+  {
+   "nombre": "MusculosaSonrisaBorde",
+   "color": [
+    0.243,
+    0.427,
+    0.518
+   ],
+   "brillo": 0.1,
+   "metal": 0
+  },
+  {
+   "nombre": "TopLila",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brillo": 0.1,
+   "metal": 0
+  },
+  {
+   "nombre": "TopLilaBorde",
+   "color": [
+    0.604,
+    0.478,
+    0.718
+   ],
+   "brillo": 0.1,
+   "metal": 0
+  },
+  {
+   "nombre": "TopPandas",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brillo": 0.1,
+   "metal": 0
+  },
+  {
+   "nombre": "TopPandasBorde",
+   "color": [
+    0.494,
+    0.722,
+    0.592
+   ],
+   "brillo": 0.1,
+   "metal": 0
+  },
+  {
+   "nombre": "TrajeSanta",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brillo": 0.1,
+   "metal": 0
+  },
+  {
+   "nombre": "TrajeSantaBorde",
+   "color": [
+    0.961,
+    0.961,
+    0.949
+   ],
+   "brillo": 0.05,
+   "metal": 0
+  },
+  {
+   "nombre": "TrajeSantaCierre",
+   "color": [
+    0.961,
+    0.961,
+    0.949
+   ],
+   "brillo": 0.05,
+   "metal": 0
+  },
+  {
+   "nombre": "Cinturon",
+   "color": [
+    0.082,
+    0.082,
+    0.082
+   ],
+   "brillo": 0.55,
+   "metal": 0
+  }
+ ]
+}

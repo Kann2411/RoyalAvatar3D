@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f3679b527b22e548bf85f21c55b9e62, type: 3}
+  m_Name: Gorrito_negro
+  m_EditorClassIdentifier: 
+  clave: 3D:Cabeza:Gorrito_negro
+  ranura: 0
+  ancla: 1
+  modelo: {fileID: 0}
+  radioInterior: 0.1
+  hundimiento: 0.06
+  holgura: 0.004
+  inclinacion: 5
+  aplastaPelo: 1
+  telas:
+  - personaje: Mujer
+    malla: {fileID: 4300000, guid: 1795d606ad4c53746bf04caa382083fd, type: 2}
+    materiales:
+    - {fileID: 2100000, guid: d019953ded2de06429878ba0032393aa, type: 2}
+    tapados: 
+  - personaje: Hombre
+    malla: {fileID: 4300000, guid: da04779b07b02404f9c89d876ae48571, type: 2}
+    materiales:
+    - {fileID: 2100000, guid: d019953ded2de06429878ba0032393aa, type: 2}
+    tapados: 

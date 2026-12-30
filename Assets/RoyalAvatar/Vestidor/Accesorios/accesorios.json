@@ -1,0 +1,136 @@
+{
+ "piezas": [
+  {
+   "nombre": "BarbaCorta",
+   "ranura": "Barba"
+  },
+  {
+   "nombre": "BarbaFina",
+   "ranura": "Barba"
+  },
+  {
+   "nombre": "BarbaLarga",
+   "ranura": "Barba"
+  },
+  {
+   "nombre": "BarbaMenton",
+   "ranura": "Barba"
+  },
+  {
+   "nombre": "BarbaRulos",
+   "ranura": "Barba"
+  },
+  {
+   "nombre": "BarbaSanta",
+   "ranura": "Barba"
+  },
+  {
+   "nombre": "BastonCaramelo",
+   "ranura": "Boca"
+  },
+  {
+   "nombre": "BigoteBlanco",
+   "ranura": "Barba"
+  },
+  {
+   "nombre": "CoronaReyes",
+   "ranura": "Cabeza"
+  },
+  {
+   "nombre": "CuernosReno",
+   "ranura": "Cabeza"
+  },
+  {
+   "nombre": "GafasRedondas",
+   "ranura": "Cara"
+  },
+  {
+   "nombre": "GafasSol",
+   "ranura": "Cara"
+  },
+  {
+   "nombre": "GorraMod",
+   "ranura": "Cabeza"
+  },
+  {
+   "nombre": "GorraNegraDorada",
+   "ranura": "Cabeza"
+  },
+  {
+   "nombre": "GorraSnap_amarilla",
+   "ranura": "Cabeza"
+  },
+  {
+   "nombre": "GorraSnap_blanca",
+   "ranura": "Cabeza"
+  },
+  {
+   "nombre": "GorraSnap_negra",
+   "ranura": "Cabeza"
+  },
+  {
+   "nombre": "GorraSnap_roja",
+   "ranura": "Cabeza"
+  },
+  {
+   "nombre": "GorraTribal",
+   "ranura": "Cabeza"
+  },
+  {
+   "nombre": "Gorrito_azul",
+   "ranura": "Cabeza"
+  },
+  {
+   "nombre": "Gorrito_gris",
+   "ranura": "Cabeza"
+  },
+  {
+   "nombre": "Gorrito_negro",
+   "ranura": "Cabeza"
+  },
+  {
+   "nombre": "Gorrito_rojo",
+   "ranura": "Cabeza"
+  },
+  {
+   "nombre": "Gorrito_rosa",
+   "ranura": "Cabeza"
+  },
+  {
+   "nombre": "GorroDuende",
+   "ranura": "Cabeza"
+  },
+  {
+   "nombre": "GorroSanta",
+   "ranura": "Cabeza"
+  },
+  {
+   "nombre": "LentesCopo",
+   "ranura": "Cara"
+  },
+  {
+   "nombre": "LentesEstrella",
+   "ranura": "Cara"
+  },
+  {
+   "nombre": "MascaraAnonymous",
+   "ranura": "Cara"
+  },
+  {
+   "nombre": "MascaraPayaso",
+   "ranura": "Cara"
+  },
+  {
+   "nombre": "OrejasElfo",
+   "ranura": "Orejas"
+  },
+  {
+   "nombre": "OrejerasRG",
+   "ranura": "Cabeza"
+  },
+  {
+   "nombre": "Sombrero",
+   "ranura": "Cabeza"
+  }
+ ]
+}

@@ -105,7 +105,8 @@ namespace RoyalGames.Mundo.Pruebas
             Assert.Greater(sala.Piezas.Length, 0, "El menú no tiene prendas");
             // Algunas prendas (la remera) ya vienen puestas: primero se sacan todas.
             foreach (var pieza in sala.Piezas.Where(sala.Puesta).ToArray()) sala.Alternar(pieza);
-            foreach (var pieza in sala.Piezas)
+            // Las remeras del vestidor 2D son de hombre o de mujer: se prueban las de la mujer, que está a la vista.
+            foreach (var pieza in sala.Piezas.Where(p => p.SirveA("Mujer")))
             {
                 Assert.IsFalse(sala.Puesta(pieza), $"No se sacó {pieza.name}");
                 sala.Alternar(pieza);
@@ -121,7 +122,9 @@ namespace RoyalGames.Mundo.Pruebas
             sala.Personaje(1);
             yield return null;
             // Dos piezas de la misma ranura (los peinados) se reemplazan: queda puesta la última.
-            var puestas = sala.Piezas.GroupBy(p => p.ranura).Select(g => g.Last()).ToArray();
+            // Al hombre solo le llegan las que tienen versión para los dos.
+            var puestas = sala.Piezas.Where(p => p.SirveA("Mujer") && p.SirveA("Hombre"))
+                .GroupBy(p => p.ranura).Select(g => g.Last()).ToArray();
             foreach (var pieza in puestas) Assert.IsTrue(sala.Puesta(pieza), $"El hombre no tiene {pieza.name}");
             camara.Usar(0);
             sala.Bailar();

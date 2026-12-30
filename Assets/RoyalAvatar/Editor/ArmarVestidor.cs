@@ -17,6 +17,15 @@ namespace RoyalGames.Mundo.EditorTools
         const string Generado = Carpeta + "/Generado";
         // Una imagen con el nombre de un material es su estampado.
         const string Texturas = Carpeta + "/Texturas";
+        // Remeras del vestidor 2D sobre la malla de RemeraBasica: remeras.json + Texturas/Remera_{id}.png.
+        const string Remeras = Carpeta + "/Remeras";
+        // Gorros, lentes, barbas...: accesorios.json (pieza y ranura) y materiales.json. Los FBX están en Modelos/Accesorios.
+        const string Accesorios = Carpeta + "/Accesorios";
+        // Musculosas, tops, camisas, camperas, cadenas y bufanda: prendas.json y materiales.json. FBX en Modelos/Prendas,
+        // texturas en Texturas/{material}.png. Cada una tiene versión solo para los personajes que la usan en 2D.
+        const string Prendas = Carpeta + "/Prendas";
+        // Los 26 peinados del vestidor 2D: peinados.json y materiales.json (gomita y vincha). FBX en Modelos/Peinados.
+        const string Peinados = Carpeta + "/Peinados";
 
         // Cortes de la cabeza cada medio centímetro, hasta 15 cm por debajo de la coronilla.
         const float Paso = 0.005f;
@@ -75,11 +84,14 @@ namespace RoyalGames.Mundo.EditorTools
             var remera = ArmarRopa("RemeraBasica", "3D:Torso:RemeraBasica", Ranura.Torso, animadores);
             var pantalon = ArmarRopa("PantalonBasico", "3D:Piernas:PantalonBasico", Ranura.Piernas, animadores);
             var zapatillas = ArmarRopa("ZapatillasBasicas", "3D:Pies:ZapatillasBasicas", Ranura.Pies, animadores, 0.012f);
+            var remeras = ArmarRemeras(remera);
+            var accesorios = ArmarAccesorios(animadores);
+            var prendas = ArmarPrendas(animadores);
             var peinados = new[]
             {
                 ArmarRopa("PeloCorto", "3D:Pelo:PeloCorto", Ranura.Pelo, animadores, null),
                 ArmarRopa("PeloMelena", "3D:Pelo:PeloMelena", Ranura.Pelo, animadores, null)
-            };
+            }.Concat(ArmarPeinados(animadores)).ToArray();
 
             foreach (var animador in animadores)
             {
@@ -93,6 +105,9 @@ namespace RoyalGames.Mundo.EditorTools
             var prueba = new SerializedObject(jugador.AddComponent<PruebaVestidor>());
             prueba.FindProperty("corona").objectReferenceValue = corona;
             prueba.FindProperty("remera").objectReferenceValue = remera;
+            Llenar(prueba.FindProperty("remeras"), remeras, (dato, pieza) => dato.objectReferenceValue = pieza);
+            Llenar(prueba.FindProperty("accesorios"), accesorios, (dato, pieza) => dato.objectReferenceValue = pieza);
+            Llenar(prueba.FindProperty("prendas"), prendas, (dato, pieza) => dato.objectReferenceValue = pieza);
             prueba.FindProperty("pantalon").objectReferenceValue = pantalon;
             prueba.FindProperty("zapatillas").objectReferenceValue = zapatillas;
             Llenar(prueba.FindProperty("peinados"), peinados, (dato, pieza) => dato.objectReferenceValue = pieza);
@@ -110,8 +125,8 @@ namespace RoyalGames.Mundo.EditorTools
 
         static PiezaVestidor ArmarPieza(string nombre, string clave, Ranura ranura, Action<PiezaVestidor> ajustar)
         {
-            CrearCarpeta(Generado);
             string ruta = $"{Generado}/{nombre}.asset";
+            CrearCarpeta(ruta.Substring(0, ruta.LastIndexOf('/')));
             var pieza = AssetDatabase.LoadAssetAtPath<PiezaVestidor>(ruta);
             if (pieza == null)
             {
@@ -146,15 +161,135 @@ namespace RoyalGames.Mundo.EditorTools
             importador.importCameras = false;
             importador.importLights = false;
             importador.materialImportMode = ModelImporterMaterialImportMode.ImportViaMaterialDescription;
-            foreach (var m in Materiales)
+            foreach (var m in TodosLosMateriales())
                 importador.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), m.nombre), CrearMaterial(m));
             importador.SaveAndReimport();
 
             var faltan = AssetDatabase.LoadAllAssetsAtPath(rutaModelo).OfType<Material>()
-                .Select(m => m.name).Where(n => Materiales.All(m => m.nombre != n)).ToArray();
+                .Select(m => m.name).Where(n => TodosLosMateriales().All(m => m.nombre != n)).ToArray();
             if (faltan.Length > 0)
                 throw new Exception($"{nombre}.fbx trae materiales sin color definido: {string.Join(", ", faltan)}");
             return AssetDatabase.LoadAssetAtPath<GameObject>(rutaModelo);
+        }
+
+        // ---------- Remeras del vestidor 2D ----------
+
+        [Serializable] class DatosRemera { public string id, genero, origen2D, icono, borde; }
+        [Serializable] class ListaRemeras { public DatosRemera[] remeras; }
+
+        /// <summary>
+        /// Una pieza por remera del vestidor 2D. Usan la malla de la remera básica del personaje (H = Hombre,
+        /// M = Mujer) con su propia textura y el color del cuello, las mangas y el ruedo.
+        /// </summary>
+        static PiezaVestidor[] ArmarRemeras(PiezaVestidor basica)
+        {
+            var json = AssetDatabase.LoadAssetAtPath<TextAsset>($"{Remeras}/remeras.json");
+            if (json == null) return Array.Empty<PiezaVestidor>();
+            var lista = JsonUtility.FromJson<ListaRemeras>("{\"remeras\":" + json.text + "}").remeras;
+            CrearCarpeta(Generado + "/Remeras");
+            return lista.Select(r =>
+            {
+                string personaje = r.genero == "H" ? "Hombre" : r.genero == "M" ? "Mujer"
+                    : throw new Exception($"Remera {r.id}: género {r.genero} desconocido.");
+                var base_ = basica.TelaDe(personaje) ?? throw new Exception($"RemeraBasica no tiene versión para {personaje}.");
+                string nombre = "Remera_" + r.id;
+                var textura = Estampado(nombre, Remeras + "/Texturas")
+                    ?? throw new Exception($"Falta {Remeras}/Texturas/{nombre}.png");
+                var tela = CrearMaterial((nombre, Color.white, 0.1f, 0f), "Remeras", textura);
+                var borde = CrearMaterial(("TelaBorde_" + r.borde, Tono(r.borde), 0.1f, 0f), "Remeras", null);
+                return ArmarPieza("Remeras/" + nombre, "3D:Torso:" + nombre, Ranura.Torso, p =>
+                {
+                    p.ancla = Ancla.Tela;
+                    p.telas = new[]
+                    {
+                        new TelaPersonaje
+                        {
+                            personaje = personaje,
+                            malla = base_.malla,
+                            tapados = base_.tapados,
+                            materiales = base_.materiales
+                                .Select(m => m.name == "RemeraBasica" ? tela : m.name == "TelaBorde" ? borde : m).ToArray()
+                        }
+                    };
+                });
+            }).ToArray();
+        }
+
+        // ---------- Accesorios de cabeza y cara ----------
+
+        [Serializable] class DatosMaterial { public string nombre; public float[] color; public float brillo, metal; }
+        [Serializable] class ListaMateriales { public DatosMaterial[] materiales; }
+        [Serializable] class DatosAccesorio { public string nombre, ranura; }
+        [Serializable] class ListaAccesorios { public DatosAccesorio[] piezas; }
+
+        /// <summary>
+        /// Los materiales fijos más los de los accesorios y las prendas (los escriben accesorios/lista.py y
+        /// superiores/lista.py). Si un nombre se repite vale el primero.
+        /// </summary>
+        static (string nombre, Color color, float brillo, float metal)[] TodosLosMateriales()
+        {
+            var todos = Materiales.ToList();
+            foreach (var carpeta in new[] { Accesorios, Prendas, Peinados })
+            {
+                var json = AssetDatabase.LoadAssetAtPath<TextAsset>($"{carpeta}/materiales.json");
+                if (json == null) continue;
+                todos.AddRange(JsonUtility.FromJson<ListaMateriales>(json.text).materiales
+                    .Where(m => todos.All(x => x.nombre != m.nombre))
+                    .Select(m => (m.nombre, new Color(m.color[0], m.color[1], m.color[2]), m.brillo, m.metal)));
+            }
+            return todos.ToArray();
+        }
+
+        /// <summary>
+        /// Gorros, gorras, lentes, barbas, máscaras, orejas: rígidos, 100 % al hueso de la cabeza, pero hechos sobre la
+        /// cabeza de cada personaje, así que tienen una malla por personaje como la ropa. No tapan piel.
+        /// </summary>
+        static PiezaVestidor[] ArmarAccesorios(Animator[] animadores)
+        {
+            var json = AssetDatabase.LoadAssetAtPath<TextAsset>($"{Accesorios}/accesorios.json");
+            if (json == null) return Array.Empty<PiezaVestidor>();
+            return JsonUtility.FromJson<ListaAccesorios>(json.text).piezas.Select(a =>
+            {
+                if (!Enum.TryParse(a.ranura, out Ranura ranura)) throw new Exception($"Accesorio {a.nombre}: ranura {a.ranura} desconocida.");
+                var pieza = ArmarRopa("Accesorios/" + a.nombre, $"3D:{a.ranura}:{a.nombre}", ranura, animadores, null);
+                // Lo de la cabeza aplasta el pelo, como la corona.
+                pieza.aplastaPelo = ranura == Ranura.Cabeza;
+                EditorUtility.SetDirty(pieza);
+                return pieza;
+            }).ToArray();
+        }
+
+        /// <summary>
+        /// Prendas con forma propia de la tanda 3. Las de Torso y Abrigo tapan piel como la remera; las cadenas y
+        /// la bufanda no. Solo se arman para los personajes que tienen su FBX.
+        /// </summary>
+        static PiezaVestidor[] ArmarPrendas(Animator[] animadores)
+        {
+            var json = AssetDatabase.LoadAssetAtPath<TextAsset>($"{Prendas}/prendas.json");
+            if (json == null) return Array.Empty<PiezaVestidor>();
+            return JsonUtility.FromJson<ListaAccesorios>(json.text).piezas.Select(a =>
+            {
+                if (!Enum.TryParse(a.ranura, out Ranura ranura)) throw new Exception($"Prenda {a.nombre}: ranura {a.ranura} desconocida.");
+                var suyos = animadores.Where(an => AssetImporter.GetAtPath($"{Modelos}/Prendas/{a.nombre}{an.name}.fbx") != null).ToArray();
+                if (suyos.Length == 0) throw new Exception($"Prenda {a.nombre}: no hay FBX para ningún personaje en {Modelos}/Prendas.");
+                return ArmarRopa("Prendas/" + a.nombre, $"3D:{a.ranura}:{a.nombre}", ranura, suyos,
+                    ranura == Ranura.Cuello ? (float?)null : 0.035f);
+            }).ToArray();
+        }
+
+        /// <summary>
+        /// Peinados del vestidor 2D (Pelo_H1 a H12 y Pelo_M1 a M14). Cada uno es de un solo personaje: el que tiene su FBX.
+        /// </summary>
+        static PiezaVestidor[] ArmarPeinados(Animator[] animadores)
+        {
+            var json = AssetDatabase.LoadAssetAtPath<TextAsset>($"{Peinados}/peinados.json");
+            if (json == null) return Array.Empty<PiezaVestidor>();
+            return JsonUtility.FromJson<ListaAccesorios>(json.text).piezas.Select(a =>
+            {
+                var suyos = animadores.Where(an => AssetImporter.GetAtPath($"{Modelos}/Peinados/{a.nombre}{an.name}.fbx") != null).ToArray();
+                if (suyos.Length == 0) throw new Exception($"Peinado {a.nombre}: no hay FBX para ningún personaje en {Modelos}/Peinados.");
+                return ArmarRopa("Peinados/" + a.nombre, $"3D:Pelo:{a.nombre}", Ranura.Pelo, suyos, null);
+            }).ToArray();
         }
 
         // ---------- Ropa ----------
@@ -344,9 +479,15 @@ namespace RoyalGames.Mundo.EditorTools
             return d >= 0f && d <= largo;
         }
 
-        static Material CrearMaterial((string nombre, Color color, float brillo, float metal) m)
+        static Material CrearMaterial((string nombre, Color color, float brillo, float metal) m) =>
+            CrearMaterial(m, null, Estampado(m.nombre));
+
+        static Material CrearMaterial((string nombre, Color color, float brillo, float metal) m, string subcarpeta,
+            Texture2D estampado)
         {
-            string ruta = $"{Generado}/{m.nombre}.mat";
+            string carpeta = subcarpeta == null ? Generado : $"{Generado}/{subcarpeta}";
+            CrearCarpeta(carpeta);
+            string ruta = $"{carpeta}/{m.nombre}.mat";
             var material = AssetDatabase.LoadAssetAtPath<Material>(ruta);
             if (material == null)
             {
@@ -358,14 +499,14 @@ namespace RoyalGames.Mundo.EditorTools
             material.SetColor("_BaseColor", m.color);
             material.SetFloat("_Smoothness", m.brillo);
             material.SetFloat("_Metallic", m.metal);
-            material.SetTexture("_BaseMap", Estampado(m.nombre));
+            material.SetTexture("_BaseMap", estampado);
             EditorUtility.SetDirty(material);
             return material;
         }
 
-        static Texture2D Estampado(string material)
+        static Texture2D Estampado(string material, string carpeta = Texturas)
         {
-            string ruta = $"{Texturas}/{material}.png";
+            string ruta = $"{carpeta}/{material}.png";
             var importador = AssetImporter.GetAtPath(ruta) as TextureImporter;
             if (importador == null) return null;
             importador.maxTextureSize = 4096;

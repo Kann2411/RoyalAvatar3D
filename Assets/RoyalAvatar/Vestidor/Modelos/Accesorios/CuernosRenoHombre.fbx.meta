@@ -1,0 +1,529 @@
+fileFormatVersion: 2
+guid: 637efad32c850154f8d0994a1feb76b9
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Acebo
+    second: {fileID: 2100000, guid: 9a328028528063f4ebbbd975e5f1b779, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Barba
+    second: {fileID: 2100000, guid: 729e8c790955e3e46a0c449d93fd2c0c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BarbaBlanca
+    second: {fileID: 2100000, guid: 253353472fef69a41a10df08f8d16d8e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baya
+    second: {fileID: 2100000, guid: 9a03d0a4ac8e91a4482fa75c1e06f618, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Bufanda
+    second: {fileID: 2100000, guid: 10edc64482c703e44a9b4adff577ea47, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CamisaBlanca
+    second: {fileID: 2100000, guid: 0c873abe9c1a0774286f46aed2c618e4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CamisaBlancaBorde
+    second: {fileID: 2100000, guid: 350c8254cdf43644c99cfd998ec80824, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CamisetaAcanalada
+    second: {fileID: 2100000, guid: 65dd68c4043edaa4ca932f39affb5d17, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CamisetaAcanaladaBorde
+    second: {fileID: 2100000, guid: 0c256551c65d3e24f8e328d2ebe9f444, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CamperaDorada
+    second: {fileID: 2100000, guid: 4fe87642f4d3b9a4e82b0d0c7a3fe64f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CamperaDoradaBorde
+    second: {fileID: 2100000, guid: 8d07a0969166d6946a567bba2280a2f5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CamperaDoradaCierre
+    second: {fileID: 2100000, guid: 5a8d0e778bf16194e91df3173cebb68a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CamperaNegra
+    second: {fileID: 2100000, guid: 939cd2968c26f7b4c9ff547c255325a2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CamperaNegraBorde
+    second: {fileID: 2100000, guid: 7237e182d082d624fb6b6d50ec87badc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CamperaNegraCierre
+    second: {fileID: 2100000, guid: 2843cc05095fff74f8cd92c53c451676, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CamperaRayo
+    second: {fileID: 2100000, guid: 9e5698e2ff936f845ba195786a535f7f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CamperaRayoBorde
+    second: {fileID: 2100000, guid: 83bec04c5757c6043bcc5ad862e09d1e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CamperaRayoCierre
+    second: {fileID: 2100000, guid: c4e40337c9781eb4d8a95390717873ee, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CarameloBlanco
+    second: {fileID: 2100000, guid: 30df20cd701c2ae47b313bb778b3fae3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CarameloRojo
+    second: {fileID: 2100000, guid: 1a0572bb8a30e2c43b773edf12c4f5c7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cinturon
+    second: {fileID: 2100000, guid: ed954e6e38dec83418525f24c27cbdec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Coletero
+    second: {fileID: 2100000, guid: c1b16b0c2f78ae345a45784ef06d1361, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CopoHielo
+    second: {fileID: 2100000, guid: ac03e18929425a34e92ba726fd614244, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Diamante
+    second: {fileID: 2100000, guid: 76968e014a872864f9affff1877eef40, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DuendeAmarillo
+    second: {fileID: 2100000, guid: 5e849c080f39dc94eb7c3da2736ca0cb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DuendeRojo
+    second: {fileID: 2100000, guid: 99e193120398f1949a8ae87724c46c6a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DuendeVerde
+    second: {fileID: 2100000, guid: 79b1bd1c1bf00a74aae1937a7b850f91, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Gema
+    second: {fileID: 2100000, guid: c65532fd1d39b974c9e8efe2cd8dbeaa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GorraBlanco
+    second: {fileID: 2100000, guid: 6ccdcdf0d3e252f4dac933e82a0cd25d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GorraGris
+    second: {fileID: 2100000, guid: 3b7e45c8a60118c458b3dd4cb717eceb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GorraNegro
+    second: {fileID: 2100000, guid: a7588c42190f0404fb3a05e5b9d23e53, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GorraSnap_amarilla
+    second: {fileID: 2100000, guid: 9e40e08f8c043964f9d7d99e7860367f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GorraSnap_blanca
+    second: {fileID: 2100000, guid: 837d230af0afdcf4a80731a343f11e02, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GorraSnap_negra
+    second: {fileID: 2100000, guid: c4a42643f2bed8a469d0a0e6ed6e7b7b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GorraSnap_roja
+    second: {fileID: 2100000, guid: b2cab98a3e6905e48b2ac0f695160510, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Gorrito_azul
+    second: {fileID: 2100000, guid: d363eac6637912648b137777fdcb26a5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Gorrito_gris
+    second: {fileID: 2100000, guid: 5d760868feddbd340be2e1a7eb214904, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Gorrito_negro
+    second: {fileID: 2100000, guid: d019953ded2de06429878ba0032393aa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Gorrito_rojo
+    second: {fileID: 2100000, guid: ca1e6ea500e9eaf4c87ff1b5032115d0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Gorrito_rosa
+    second: {fileID: 2100000, guid: 1ebb74f63a95cf04ea9441677d33ca1a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LenteCeleste
+    second: {fileID: 2100000, guid: 84fd490ad7ece05418596351cb7aea5c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LenteMarron
+    second: {fileID: 2100000, guid: d11cffa51b97e474b8a5a80da1478fb0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LenteNegro
+    second: {fileID: 2100000, guid: 8a08d6544194d714f809b4545c9a0d51, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LenteRojo
+    second: {fileID: 2100000, guid: dc489f48edb3ab940aa908057500b517, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MarcoNegro
+    second: {fileID: 2100000, guid: a6c09c8c41273274ba1a1b7d38d31612, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MascaraMarfil
+    second: {fileID: 2100000, guid: 6325101f00c365248bf73769e42790bd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MascaraNegro
+    second: {fileID: 2100000, guid: 6042643670de601489e3a4fcb654cfc1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MascaraRosa
+    second: {fileID: 2100000, guid: 832698690b1112e4e886177d5a5632d7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MonoRojo
+    second: {fileID: 2100000, guid: e51886c38285072488b836c438d8f897, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MusculosaNegra
+    second: {fileID: 2100000, guid: 40ae75c7053dd8e43995e4650e380c58, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MusculosaNegraBorde
+    second: {fileID: 2100000, guid: d9a486f2e3ee61f498e3aa27bb28c93b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MusculosaSonrisa
+    second: {fileID: 2100000, guid: 378a22fab7e4aa54782245855d760147, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MusculosaSonrisaBorde
+    second: {fileID: 2100000, guid: ca2139f7f1252ee488585489733649e6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Onix
+    second: {fileID: 2100000, guid: 31d0a188328b3c74fa36aacdde6ce858, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: OrejeraRojo
+    second: {fileID: 2100000, guid: 1326f72b4575b5841b54207b99be81f2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: OrejeraVerde
+    second: {fileID: 2100000, guid: bff6e85dd092d034e85c960c9b651ba6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oro
+    second: {fileID: 2100000, guid: ef034c5125a05a5438a337237dabff21, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PantalonBasico
+    second: {fileID: 2100000, guid: a5e9b19eb4baed64aaf32490eb8f7efe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PantalonBorde
+    second: {fileID: 2100000, guid: 409835ac7eb0d4b4dbeb75865780074f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PayasoBlanco
+    second: {fileID: 2100000, guid: 73232f40551769e4bab2407cca11f1da, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PayasoRojo
+    second: {fileID: 2100000, guid: 2cfb980346b476d419341f4bb9d1b878, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Pelo
+    second: {fileID: 2100000, guid: 9e5d036609802e34badd3e77259f49ca, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Perla
+    second: {fileID: 2100000, guid: c2bb67f338ef42247b5fc0a374ab2f9f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Piel
+    second: {fileID: 2100000, guid: a228677a7eed3a944b819ed432d538c9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plata
+    second: {fileID: 2100000, guid: 2f3ada5b1103c9448a9e993610eb283a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RemeraBasica
+    second: {fileID: 2100000, guid: 37dd8007df496f14fb8dbf6b4f5b61ae, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RenoMarron
+    second: {fileID: 2100000, guid: fd3c16260384b8d45b90e5450edd066a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RenoVincha
+    second: {fileID: 2100000, guid: ab54d08eb7a4d104d9bbbb1f1b665813, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SantaPiel
+    second: {fileID: 2100000, guid: aff6eb84ec08c1d45a0d56cff1b9dae2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SantaRojo
+    second: {fileID: 2100000, guid: b0f64661da913954692591be78e6bf9b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SombreroCinta
+    second: {fileID: 2100000, guid: a43844cce3b181642ac8fe4c369f729c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SombreroNegro
+    second: {fileID: 2100000, guid: 22254a1c58fc3b3479dd66af13a94c02, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TelaBorde
+    second: {fileID: 2100000, guid: abda2f805431f80408118dc82a2ba539, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Terciopelo
+    second: {fileID: 2100000, guid: ac698712fa6d774438ae057c7f691764, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TopLila
+    second: {fileID: 2100000, guid: 33a831c66cb3b3a40bfe7730500e9692, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TopLilaBorde
+    second: {fileID: 2100000, guid: 7b2f34d9cd76b0f4383e7284e5fa5feb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TopPandas
+    second: {fileID: 2100000, guid: 2f1a515e45d0c8b42a5026c93683af7e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TopPandasBorde
+    second: {fileID: 2100000, guid: a8d34e1132835f747b830bc037e1f1fa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TrajeSanta
+    second: {fileID: 2100000, guid: 3ad49642466c6494aa3e8e7e5e4a4b3c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TrajeSantaBorde
+    second: {fileID: 2100000, guid: 1b1d7bc8017604942af23fe7fdd9a4bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TrajeSantaCierre
+    second: {fileID: 2100000, guid: a5a3faf6d3db53b438137232678d3b7e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VinchaMetal
+    second: {fileID: 2100000, guid: 3339db06048a1d84689b61bde4127397, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VinchaTela
+    second: {fileID: 2100000, guid: 06c36d9a3c1cd54449200cf319de4b5a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZapatillasBasicas
+    second: {fileID: 2100000, guid: 169861398e99bd64089f4b8b6f57f41b, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

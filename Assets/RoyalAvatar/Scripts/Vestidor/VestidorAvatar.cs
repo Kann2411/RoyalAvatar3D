@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -81,13 +82,49 @@ namespace RoyalGames.Mundo
             }
         }
 
+        // Un material con este nombre se reemplaza por el de la piel del cuerpo (orejas de elfo): así
+        // toma el mismo tono. La pieza usa la UV de la piel que tiene debajo.
+        public const string MaterialPiel = "Piel";
+        // Las barbas con este material toman el color del pelo; las blancas de Navidad usan otro.
+        public const string MaterialBarba = "Barba";
+        // De un peinado solo se tiñe este material: la gomita y la vincha conservan su color.
+        public const string MaterialPelo = "Pelo";
+
+        Material[] ConPiel(Material[] materiales) =>
+            materiales.Select(m => m != null && m.name == MaterialPiel ? piel.sharedMaterial : m).ToArray();
+
         void Tenir()
         {
-            var pelo = ObjetoEn(Ranura.Pelo);
-            if (pelo == null) return;
             var tinte = new MaterialPropertyBlock();
             tinte.SetColor(ColorBase, colorPelo);
-            pelo.GetComponent<Renderer>().SetPropertyBlock(tinte);
+            var pelo = ObjetoEn(Ranura.Pelo);
+            if (pelo != null)
+            {
+                var render = pelo.GetComponent<Renderer>();
+                var materiales = render.sharedMaterials;
+                if (materiales.Length == 1) render.SetPropertyBlock(tinte);
+                else
+                    for (int i = 0; i < materiales.Length; i++)
+                        if (materiales[i] != null && materiales[i].name == MaterialPelo) render.SetPropertyBlock(tinte, i);
+            }
+
+            var barba = PiezaEn(Ranura.Barba);
+            var tela = barba != null && barba.ancla == Ancla.Tela ? barba.TelaDe(personaje) : null;
+            if (tela != null)
+            {
+                var renderBarba = ObjetoEn(Ranura.Barba).GetComponent<Renderer>();
+                if (tela.materiales.Any(m => m != null && m.name == MaterialBarba)) renderBarba.SetPropertyBlock(tinte);
+                else renderBarba.SetPropertyBlock(null);
+            }
+
+            // Si el cuerpo cambió de material (tono de piel), las piezas con piel lo siguen.
+            foreach (var puesta in puestas.Values)
+            {
+                if (puesta.pieza.ancla != Ancla.Tela) continue;
+                var t = puesta.pieza.TelaDe(personaje);
+                if (t != null && t.materiales.Any(m => m != null && m.name == MaterialPiel))
+                    puesta.objeto.GetComponent<Renderer>().sharedMaterials = ConPiel(t.materiales);
+            }
         }
 
         void Awake() => Iniciar();
@@ -105,6 +142,10 @@ namespace RoyalGames.Mundo
         {
             if (pielRecortada != null) Destroy(pielRecortada);
         }
+
+        public string Personaje => personaje;
+
+        public bool PuedePoner(PiezaVestidor pieza) => pieza != null && pieza.SirveA(personaje);
 
         public PiezaVestidor PiezaEn(Ranura ranura) => puestas.TryGetValue(ranura, out var p) ? p.pieza : null;
 
@@ -137,7 +178,7 @@ namespace RoyalGames.Mundo
 
             var malla = objeto.AddComponent<SkinnedMeshRenderer>();
             malla.sharedMesh = tela.malla;
-            malla.sharedMaterials = tela.materiales;
+            malla.sharedMaterials = ConPiel(tela.materiales);
             malla.bones = piel.bones;
             malla.rootBone = piel.rootBone;
             malla.localBounds = piel.localBounds;

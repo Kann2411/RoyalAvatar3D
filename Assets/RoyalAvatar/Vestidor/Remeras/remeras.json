@@ -1,0 +1,373 @@
+[
+ {
+  "id": "H_amarilla",
+  "genero": "H",
+  "origen2D": "remeraH_amarilla",
+  "icono": "NewImges/RemerasH/remeraH_amarilla_item.png",
+  "borde": "F5D248"
+ },
+ {
+  "id": "H_azul",
+  "genero": "H",
+  "origen2D": "remeraH_azul",
+  "icono": "NewImges/RemerasH/remeraH_azul_item.png",
+  "borde": "2661CD"
+ },
+ {
+  "id": "H_blanca",
+  "genero": "H",
+  "origen2D": "remeraH_blanca",
+  "icono": "NewImges/RemerasH/remeraH_blanca_item.png",
+  "borde": "F2F0EC"
+ },
+ {
+  "id": "H_bordo",
+  "genero": "H",
+  "origen2D": "remeraH_bordo",
+  "icono": "NewImges/RemerasH/remeraH_bordo_item.png",
+  "borde": "741D2A"
+ },
+ {
+  "id": "H_celeste",
+  "genero": "H",
+  "origen2D": "remeraH_celeste",
+  "icono": "NewImges/RemerasH/remeraH_celeste_item.png",
+  "borde": "92C9EB"
+ },
+ {
+  "id": "H_gris",
+  "genero": "H",
+  "origen2D": "remeraH_gris",
+  "icono": "NewImges/RemerasH/remeraH_gris_item.png",
+  "borde": "92949A"
+ },
+ {
+  "id": "H_marino",
+  "genero": "H",
+  "origen2D": "remeraH_marino",
+  "icono": "NewImges/RemerasH/remeraH_marino_item.png",
+  "borde": "233265"
+ },
+ {
+  "id": "H_naranja",
+  "genero": "H",
+  "origen2D": "remeraH_naranja",
+  "icono": "NewImges/RemerasH/remeraH_naranja_item.png",
+  "borde": "F58836"
+ },
+ {
+  "id": "H_negra",
+  "genero": "H",
+  "origen2D": "remeraH_negra",
+  "icono": "NewImges/RemerasH/remeraH_negra_item.png",
+  "borde": "38383E"
+ },
+ {
+  "id": "H_verde",
+  "genero": "H",
+  "origen2D": "remeraH_verde",
+  "icono": "NewImges/RemerasH/remeraH_verde_item.png",
+  "borde": "449257"
+ },
+ {
+  "id": "H_deportiva",
+  "genero": "H",
+  "origen2D": "remeraH_deportiva",
+  "icono": "NewImges/RemerasH/remeraH_deportiva_item.png",
+  "borde": "237444"
+ },
+ {
+  "id": "H_dos_tonos",
+  "genero": "H",
+  "origen2D": "remeraH_dos_tonos",
+  "icono": "NewImges/RemerasH/remeraH_dos_tonos_item.png",
+  "borde": "2661CD"
+ },
+ {
+  "id": "H_franja_pecho",
+  "genero": "H",
+  "origen2D": "remeraH_franja_pecho",
+  "icono": "NewImges/RemerasH/remeraH_franja_pecho_item.png",
+  "borde": "26262C"
+ },
+ {
+  "id": "H_rayas_marinera",
+  "genero": "H",
+  "origen2D": "remeraH_rayas_marinera",
+  "icono": "NewImges/RemerasH/remeraH_rayas_marinera_item.png",
+  "borde": "F2F0EC"
+ },
+ {
+  "id": "H_rayas_rojas",
+  "genero": "H",
+  "origen2D": "remeraH_rayas_rojas",
+  "icono": "NewImges/RemerasH/remeraH_rayas_rojas_item.png",
+  "borde": "D02630"
+ },
+ {
+  "id": "M_amarilla",
+  "genero": "M",
+  "origen2D": "remeraM_amarilla",
+  "icono": "NewImges/RemerasM/remeraM_amarilla_item.png",
+  "borde": "FCD74A"
+ },
+ {
+  "id": "M_blanca",
+  "genero": "M",
+  "origen2D": "remeraM_blanca",
+  "icono": "NewImges/RemerasM/remeraM_blanca_item.png",
+  "borde": "F8F6F2"
+ },
+ {
+  "id": "M_celeste",
+  "genero": "M",
+  "origen2D": "remeraM_celeste",
+  "icono": "NewImges/RemerasM/remeraM_celeste_item.png",
+  "borde": "97CEF2"
+ },
+ {
+  "id": "M_gris",
+  "genero": "M",
+  "origen2D": "remeraM_gris",
+  "icono": "NewImges/RemerasM/remeraM_gris_item.png",
+  "borde": "A1A3A9"
+ },
+ {
+  "id": "M_lila",
+  "genero": "M",
+  "origen2D": "remeraM_lila",
+  "icono": "NewImges/RemerasM/remeraM_lila_item.png",
+  "borde": "B997E3"
+ },
+ {
+  "id": "M_marino",
+  "genero": "M",
+  "origen2D": "remeraM_marino",
+  "icono": "NewImges/RemerasM/remeraM_marino_item.png",
+  "borde": "243468"
+ },
+ {
+  "id": "M_menta",
+  "genero": "M",
+  "origen2D": "remeraM_menta",
+  "icono": "NewImges/RemerasM/remeraM_menta_item.png",
+  "borde": "97E3C5"
+ },
+ {
+  "id": "M_naranja",
+  "genero": "M",
+  "origen2D": "remeraM_naranja",
+  "icono": "NewImges/RemerasM/remeraM_naranja_item.png",
+  "borde": "FC8D38"
+ },
+ {
+  "id": "M_negra",
+  "genero": "M",
+  "origen2D": "remeraM_negra",
+  "icono": "NewImges/RemerasM/remeraM_negra_item.png",
+  "borde": "3A3A40"
+ },
+ {
+  "id": "M_rosa",
+  "genero": "M",
+  "origen2D": "remeraM_rosa",
+  "icono": "NewImges/RemerasM/remeraM_rosa_item.png",
+  "borde": "FAB1C9"
+ },
+ {
+  "id": "M_deportiva",
+  "genero": "M",
+  "origen2D": "remeraM_deportiva",
+  "icono": "NewImges/RemerasM/remeraM_deportiva_item.png",
+  "borde": "D71E30"
+ },
+ {
+  "id": "M_dos_tonos",
+  "genero": "M",
+  "origen2D": "remeraM_dos_tonos",
+  "icono": "NewImges/RemerasM/remeraM_dos_tonos_item.png",
+  "borde": "97CEF2"
+ },
+ {
+  "id": "M_franja_pecho",
+  "genero": "M",
+  "origen2D": "remeraM_franja_pecho",
+  "icono": "NewImges/RemerasM/remeraM_franja_pecho_item.png",
+  "borde": "28282E"
+ },
+ {
+  "id": "M_rayas_marinera",
+  "genero": "M",
+  "origen2D": "remeraM_rayas_marinera",
+  "icono": "NewImges/RemerasM/remeraM_rayas_marinera_item.png",
+  "borde": "F8F6F2"
+ },
+ {
+  "id": "M_rayas_rosa",
+  "genero": "M",
+  "origen2D": "remeraM_rayas_rosa",
+  "icono": "NewImges/RemerasM/remeraM_rayas_rosa_item.png",
+  "borde": "FAB1C9"
+ },
+ {
+  "id": "H_finas_verticales",
+  "genero": "H",
+  "origen2D": "remeraH_finas_verticales",
+  "icono": "NewImges/RemerasH/remeraH_finas_verticales_item.png",
+  "borde": "5280D4"
+ },
+ {
+  "id": "M_finas_verticales",
+  "genero": "M",
+  "origen2D": "remeraM_finas_verticales",
+  "icono": "NewImges/RemerasM/remeraM_finas_verticales_item.png",
+  "borde": "E84D7D"
+ },
+ {
+  "id": "H_diagonal",
+  "genero": "H",
+  "origen2D": "remeraH_diagonal",
+  "icono": "NewImges/RemerasH/remeraH_diagonal_item.png",
+  "borde": "233265"
+ },
+ {
+  "id": "M_diagonal",
+  "genero": "M",
+  "origen2D": "remeraM_diagonal",
+  "icono": "NewImges/RemerasM/remeraM_diagonal_item.png",
+  "borde": "243468"
+ },
+ {
+  "id": "M_roja",
+  "genero": "M",
+  "origen2D": "remera3M",
+  "icono": "NewImges/RemerasM/remeraM_blanca_item.png",
+  "borde": "B51216"
+ },
+ {
+  "id": "H_rg_rayos",
+  "genero": "H",
+  "origen2D": "remeraADM",
+  "icono": "AvatarFinal/Item/CamperaYremera/REMERAADMITEM.png",
+  "borde": "FEEB04"
+ },
+ {
+  "id": "H_j7",
+  "genero": "H",
+  "origen2D": "remera2",
+  "icono": "AvatarFinal/Item/CamperaYremera/remera2item (2).png",
+  "borde": "A1B01C"
+ },
+ {
+  "id": "H_fuego",
+  "genero": "H",
+  "origen2D": "remera3",
+  "icono": "AvatarFinal/Item/CamperaYremera/remera3item.png",
+  "borde": "D00408"
+ },
+ {
+  "id": "H_mono",
+  "genero": "H",
+  "origen2D": "remera5",
+  "icono": "AvatarFinal/Item/CamperaYremera/remera5item.png",
+  "borde": "222221"
+ },
+ {
+  "id": "H_cartas",
+  "genero": "H",
+  "origen2D": "remera6",
+  "icono": "AvatarFinal/Item/CamperaYremera/remera6item.png",
+  "borde": "701114"
+ },
+ {
+  "id": "H_lima_dibujo",
+  "genero": "H",
+  "origen2D": "remera7",
+  "icono": "AvatarFinal/Item/CamperaYremera/remera7item.png",
+  "borde": "5E7400"
+ },
+ {
+  "id": "H_calavera",
+  "genero": "H",
+  "origen2D": "REMERA8",
+  "icono": "AvatarFinal/Item/CamperaYremera/REMERA8ITEM.png",
+  "borde": "002278"
+ },
+ {
+  "id": "H_leon",
+  "genero": "H",
+  "origen2D": "camisa H",
+  "icono": "NewImges/camisa H_item.png",
+  "borde": "B01E22"
+ },
+ {
+  "id": "H_kanji",
+  "genero": "H",
+  "origen2D": "camisa 2 H",
+  "icono": "NewImges/camisa 2 H_item.png",
+  "borde": "D7B711"
+ },
+ {
+  "id": "H_numero_1",
+  "genero": "H",
+  "origen2D": "camiseta numero 1 H",
+  "icono": "NewImges/camiseta numero 1 H_item.png",
+  "borde": "DC0303"
+ },
+ {
+  "id": "H_gamer",
+  "genero": "H",
+  "origen2D": "remera gamer H",
+  "icono": "NewImges/remera gamer H_item.png",
+  "borde": "161615"
+ },
+ {
+  "id": "M_gamer",
+  "genero": "M",
+  "origen2D": "remera gamer M",
+  "icono": "NewImges/remera gamer M_item.png",
+  "borde": "1E1B1C"
+ },
+ {
+  "id": "H_navidad",
+  "genero": "H",
+  "origen2D": "remera navidad H",
+  "icono": "NewImges/remera navidad H_item.png",
+  "borde": "378096"
+ },
+ {
+  "id": "M_navidad",
+  "genero": "M",
+  "origen2D": "remera navidad M",
+  "icono": "NewImges/remera navidad M_item.png",
+  "borde": "9CD6E8"
+ },
+ {
+  "id": "M_pandas",
+  "genero": "M",
+  "origen2D": "REMERA2M",
+  "icono": "AvatarFinal/Item/REMERA2MITEMpng.png",
+  "borde": "8CC5C9"
+ },
+ {
+  "id": "M_estrellas",
+  "genero": "M",
+  "origen2D": "REMERA4M",
+  "icono": "AvatarFinal/Item/REMERA4MITEM.png",
+  "borde": "C1139A"
+ },
+ {
+  "id": "H_sueter_navidad",
+  "genero": "H",
+  "origen2D": "sueter navidad H",
+  "icono": "NewImges/Navidad/sueter navidad_item.png",
+  "borde": "771A1A"
+ },
+ {
+  "id": "M_sueter_navidad",
+  "genero": "M",
+  "origen2D": "sueter navidad M",
+  "icono": "NewImges/Navidad/sueter navidad_item.png",
+  "borde": "771A1A"
+ }
+]

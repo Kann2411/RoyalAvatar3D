@@ -488,7 +488,7 @@ namespace RoyalGames.Mundo.EditorTools
             marco.SetParent(lienzo.transform, false);
             marco.anchorMin = marco.anchorMax = marco.pivot = Vector2.zero;
             marco.anchoredPosition = new Vector2(20f, 20f);
-            marco.sizeDelta = new Vector2(330f, 338f);
+            marco.sizeDelta = new Vector2(330f, 426f);
 
             var texto = new GameObject("Texto").AddComponent<Text>();
             texto.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -508,6 +508,10 @@ namespace RoyalGames.Mundo.EditorTools
                 "<b>Z</b>  poner o sacar las zapatillas\n" +
                 "<b>L</b>  cambiar el peinado\n" +
                 "<b>K</b>  cambiar el color del pelo\n" +
+                "<b>Y</b>  probar las remeras del vestidor\n" +
+                "<b>U</b>  probar gorros y gorras\n" +
+                "<b>I</b>  probar lentes, barbas y máscaras\n" +
+                "<b>O</b>  probar camperas, tops y cadenas\n" +
                 "<b>P</b>  panel para cambiar el cuerpo\n" +
                 "<b>Arrastrar el mouse</b>  girar la cámara\n" +
                 "<b>Rueda</b>  acercar o alejar";

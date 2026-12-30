@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="42" result="Failed(Child)" total="42" passed="41" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-30 03:03:31Z" end-time="2026-12-30 03:05:42Z" duration="130,706205">
+  <test-suite type="TestSuite" id="1000" name="RoyalMundo3D" fullname="RoyalMundo3D" runstate="Runnable" testcasecount="42" result="Failed" site="Child" start-time="2026-12-30 03:03:31Z" end-time="2026-12-30 03:05:42Z" duration="130.706205" total="42" passed="41" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1052" name="RoyalGames.Mundo.Pruebas.dll" fullname="D:/Kann/Desktop/Documentos/Proyectos/RoyalMundo3D/Library/ScriptAssemblies/RoyalGames.Mundo.Pruebas.dll" runstate="Runnable" testcasecount="33" result="Failed" site="Child" start-time="2026-12-30 03:03:31Z" end-time="2026-12-30 03:05:30Z" duration="119.119793" total="33" passed="32" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="16168" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1053" name="RoyalGames" fullname="RoyalGames" runstate="Runnable" testcasecount="33" result="Failed" site="Child" start-time="2026-12-30 03:03:31Z" end-time="2026-12-30 03:05:30Z" duration="119.118793" total="33" passed="32" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1054" name="Mundo" fullname="RoyalGames.Mundo" runstate="Runnable" testcasecount="33" result="Failed" site="Child" start-time="2026-12-30 03:03:31Z" end-time="2026-12-30 03:05:30Z" duration="119.117934" total="33" passed="32" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1055" name="Pruebas" fullname="RoyalGames.Mundo.Pruebas" runstate="Runnable" testcasecount="33" result="Failed" site="Child" start-time="2026-12-30 03:03:31Z" end-time="2026-12-30 03:05:30Z" duration="119.117224" total="33" passed="32" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1001" name="PruebaAvatar" fullname="RoyalGames.Mundo.Pruebas.PruebaAvatar" classname="RoyalGames.Mundo.Pruebas.PruebaAvatar" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-30 03:03:31Z" end-time="2026-12-30 03:04:09Z" duration="37.918017" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1016" name="BailaYParaAlCaminar" fullname="RoyalGames.Mundo.Pruebas.PruebaAvatar.BailaYParaAlCaminar" classname="RoyalGames.Mundo.Pruebas.PruebaAvatar" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 03:03:31Z" end-time="2026-12-30 03:04:03Z" duration="32.453181" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="1014" name="BailaYParaAlCaminar(&quot;Mujer&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaAvatar.BailaYParaAlCaminar(&quot;Mujer&quot;)" methodname="BailaYParaAlCaminar" classname="RoyalGames.Mundo.Pruebas.PruebaAvatar" runstate="Runnable" seed="118375753" result="Passed" start-time="2026-12-30 03:03:31Z" end-time="2026-12-30 03:04:03Z" duration="31.611589" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1015" name="BailaYParaAlCaminar(&quot;Hombre&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaAvatar.BailaYParaAlCaminar(&quot;Hombre&quot;)" methodname="BailaYParaAlCaminar" classname="RoyalGames.Mundo.Pruebas.PruebaAvatar" runstate="Runnable" seed="201896466" result="Passed" start-time="2026-12-30 03:04:03Z" end-time="2026-12-30 03:04:03Z" duration="0.832609" asserts="0">
+                  <properties />
+                </test-case>
+              </test-suite>
+              <test-case id="1017" name="CambiaDePersonajeSinCortarElMovimiento" fullname="RoyalGames.Mundo.Pruebas.PruebaAvatar.CambiaDePersonajeSinCortarElMovimiento" methodname="CambiaDePersonajeSinCortarElMovimiento" classname="RoyalGames.Mundo.Pruebas.PruebaAvatar" runstate="Runnable" seed="1741279568" result="Passed" start-time="2026-12-30 03:04:03Z" end-time="2026-12-30 03:04:04Z" duration="0.588579" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1007" name="Camina" fullname="RoyalGames.Mundo.Pruebas.PruebaAvatar.Camina" classname="RoyalGames.Mundo.Pruebas.PruebaAvatar" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 03:04:04Z" end-time="2026-12-30 03:04:05Z" duration="1.236252" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="1005" name="Camina(&quot;Mujer&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaAvatar.Camina(&quot;Mujer&quot;)" methodname="Camina" classname="RoyalGames.Mundo.Pruebas.PruebaAvatar" runstate="Runnable" seed="667440474" result="Passed" start-time="2026-12-30 03:04:04Z" end-time="2026-12-30 03:04:05Z" duration="0.599855" asserts="0">
+                  <properties />
+                  <output><![CDATA[[RoyalGames] Mujer a 1,58 m/s: el pie apoyado se desliza a 0,033 m/s
+]]></output>
+                </test-case>
+                <test-case id="1006" name="Camina(&quot;Hombre&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaAvatar.Camina(&quot;Hombre&quot;)" methodname="Camina" classname="RoyalGames.Mundo.Pruebas.PruebaAvatar" runstate="Runnable" seed="1651681545" result="Passed" start-time="2026-12-30 03:04:05Z" end-time="2026-12-30 03:04:05Z" duration="0.634780" asserts="0">
+                  <properties />
+                  <output><![CDATA[[RoyalGames] Hombre a 1,55 m/s: el pie apoyado se desliza a 0,046 m/s
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1010" name="Corre" fullname="RoyalGames.Mundo.Pruebas.PruebaAvatar.Corre" classname="RoyalGames.Mundo.Pruebas.PruebaAvatar" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 03:04:05Z" end-time="2026-12-30 03:04:06Z" duration="1.190768" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="1008" name="Corre(&quot;Mujer&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaAvatar.Corre(&quot;Mujer&quot;)" methodname="Corre" classname="RoyalGames.Mundo.Pruebas.PruebaAvatar" runstate="Runnable" seed="1961839279" result="Passed" start-time="2026-12-30 03:04:05Z" end-time="2026-12-30 03:04:06Z" duration="0.580009" asserts="0">
+                  <properties />
+                  <output><![CDATA[[RoyalGames] Mujer a 3,34 m/s: el pie apoyado se desliza a 0,143 m/s
+]]></output>
+                </test-case>
+                <test-case id="1009" name="Corre(&quot;Hombre&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaAvatar.Corre(&quot;Hombre&quot;)" methodname="Corre" classname="RoyalGames.Mundo.Pruebas.PruebaAvatar" runstate="Runnable" seed="760817905" result="Passed" start-time="2026-12-30 03:04:06Z" end-time="2026-12-30 03:04:06Z" duration="0.609150" asserts="0">
+                  <properties />
+                  <output><![CDATA[[RoyalGames] Hombre a 4,00 m/s: el pie apoyado se desliza a 0,098 m/s
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1004" name="QuietoYApoyadoEnElPiso" fullname="RoyalGames.Mundo.Pruebas.PruebaAvatar.QuietoYApoyadoEnElPiso" classname="RoyalGames.Mundo.Pruebas.PruebaAvatar" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 03:04:06Z" end-time="2026-12-30 03:04:07Z" duration="1.041431" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="1002" name="QuietoYApoyadoEnElPiso(&quot;Mujer&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaAvatar.QuietoYApoyadoEnElPiso(&quot;Mujer&quot;)" methodname="QuietoYApoyadoEnElPiso" classname="RoyalGames.Mundo.Pruebas.PruebaAvatar" runstate="Runnable" seed="700155351" result="Passed" start-time="2026-12-30 03:04:06Z" end-time="2026-12-30 03:04:07Z" duration="0.487250" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1003" name="QuietoYApoyadoEnElPiso(&quot;Hombre&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaAvatar.QuietoYApoyadoEnElPiso(&quot;Hombre&quot;)" methodname="QuietoYApoyadoEnElPiso" classname="RoyalGames.Mundo.Pruebas.PruebaAvatar" runstate="Runnable" seed="1309690862" result="Passed" start-time="2026-12-30 03:04:07Z" end-time="2026-12-30 03:04:07Z" duration="0.552547" asserts="0">
+                  <properties />
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1013" name="SaludaMientrasCamina" fullname="RoyalGames.Mundo.Pruebas.PruebaAvatar.SaludaMientrasCamina" classname="RoyalGames.Mundo.Pruebas.PruebaAvatar" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 03:04:07Z" end-time="2026-12-30 03:04:09Z" duration="1.394534" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="1011" name="SaludaMientrasCamina(&quot;Mujer&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaAvatar.SaludaMientrasCamina(&quot;Mujer&quot;)" methodname="SaludaMientrasCamina" classname="RoyalGames.Mundo.Pruebas.PruebaAvatar" runstate="Runnable" seed="1961210645" result="Passed" start-time="2026-12-30 03:04:07Z" end-time="2026-12-30 03:04:08Z" duration="0.677609" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1012" name="SaludaMientrasCamina(&quot;Hombre&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaAvatar.SaludaMientrasCamina(&quot;Hombre&quot;)" methodname="SaludaMientrasCamina" classname="RoyalGames.Mundo.Pruebas.PruebaAvatar" runstate="Runnable" seed="1350381421" result="Passed" start-time="2026-12-30 03:04:08Z" end-time="2026-12-30 03:04:09Z" duration="0.714948" asserts="0">
+                  <properties />
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1018" name="PruebaCuerpo" fullname="RoyalGames.Mundo.Pruebas.PruebaCuerpo" classname="RoyalGames.Mundo.Pruebas.PruebaCuerpo" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-30 03:04:09Z" end-time="2026-12-30 03:04:15Z" duration="5.735713" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1033" name="Capturas" fullname="RoyalGames.Mundo.Pruebas.PruebaCuerpo.Capturas" classname="RoyalGames.Mundo.Pruebas.PruebaCuerpo" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 03:04:09Z" end-time="2026-12-30 03:04:11Z" duration="2.414581" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="1031" name="Capturas(&quot;Mujer&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaCuerpo.Capturas(&quot;Mujer&quot;)" methodname="Capturas" classname="RoyalGames.Mundo.Pruebas.PruebaCuerpo" runstate="Runnable" seed="196246776" result="Passed" start-time="2026-12-30 03:04:09Z" end-time="2026-12-30 03:04:10Z" duration="1.205097" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1032" name="Capturas(&quot;Hombre&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaCuerpo.Capturas(&quot;Hombre&quot;)" methodname="Capturas" classname="RoyalGames.Mundo.Pruebas.PruebaCuerpo" runstate="Runnable" seed="1746054850" result="Passed" start-time="2026-12-30 03:04:10Z" end-time="2026-12-30 03:04:11Z" duration="1.207963" asserts="0">
+                  <properties />
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1030" name="ConPesoLosBrazosSeAbren" fullname="RoyalGames.Mundo.Pruebas.PruebaCuerpo.ConPesoLosBrazosSeAbren" classname="RoyalGames.Mundo.Pruebas.PruebaCuerpo" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 03:04:11Z" end-time="2026-12-30 03:04:12Z" duration="0.830447" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="1028" name="ConPesoLosBrazosSeAbren(&quot;Mujer&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaCuerpo.ConPesoLosBrazosSeAbren(&quot;Mujer&quot;)" methodname="ConPesoLosBrazosSeAbren" classname="RoyalGames.Mundo.Pruebas.PruebaCuerpo" runstate="Runnable" seed="1734892192" result="Passed" start-time="2026-12-30 03:04:11Z" end-time="2026-12-30 03:04:12Z" duration="0.400451" asserts="0">
+                  <properties />
+                  <output><![CDATA[[RoyalGames] Mujer: separación de codos 0,371 -> 0,442 m
+]]></output>
+                </test-case>
+                <test-case id="1029" name="ConPesoLosBrazosSeAbren(&quot;Hombre&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaCuerpo.ConPesoLosBrazosSeAbren(&quot;Hombre&quot;)" methodname="ConPesoLosBrazosSeAbren" classname="RoyalGames.Mundo.Pruebas.PruebaCuerpo" runstate="Runnable" seed="872801708" result="Passed" start-time="2026-12-30 03:04:12Z" end-time="2026-12-30 03:04:12Z" duration="0.427983" asserts="0">
+                  <properties />
+                  <output><![CDATA[[RoyalGames] Hombre: separación de codos 0,503 -> 0,568 m
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1027" name="ElColorDePielTineSoloLaPiel" fullname="RoyalGames.Mundo.Pruebas.PruebaCuerpo.ElColorDePielTineSoloLaPiel" classname="RoyalGames.Mundo.Pruebas.PruebaCuerpo" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 03:04:12Z" end-time="2026-12-30 03:04:13Z" duration="0.643516" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="1025" name="ElColorDePielTineSoloLaPiel(&quot;Mujer&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaCuerpo.ElColorDePielTineSoloLaPiel(&quot;Mujer&quot;)" methodname="ElColorDePielTineSoloLaPiel" classname="RoyalGames.Mundo.Pruebas.PruebaCuerpo" runstate="Runnable" seed="582239236" result="Passed" start-time="2026-12-30 03:04:12Z" end-time="2026-12-30 03:04:12Z" duration="0.301511" asserts="0">
+                  <properties />
+                  <output><![CDATA[[RoyalGames] Mujer: textura media RGBA(0.563, 0.435, 0.364, 1.000) -> RGBA(0.242, 0.184, 0.159, 1.000)
+[RoyalGames] Mujer: textura media con piel clara RGBA(0.588, 0.505, 0.451, 1.000)
+]]></output>
+                </test-case>
+                <test-case id="1026" name="ElColorDePielTineSoloLaPiel(&quot;Hombre&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaCuerpo.ElColorDePielTineSoloLaPiel(&quot;Hombre&quot;)" methodname="ElColorDePielTineSoloLaPiel" classname="RoyalGames.Mundo.Pruebas.PruebaCuerpo" runstate="Runnable" seed="1241954065" result="Passed" start-time="2026-12-30 03:04:12Z" end-time="2026-12-30 03:04:13Z" duration="0.340670" asserts="0">
+                  <properties />
+                  <output><![CDATA[[RoyalGames] Hombre: textura media RGBA(0.684, 0.508, 0.413, 1.000) -> RGBA(0.306, 0.219, 0.184, 1.000)
+[RoyalGames] Hombre: textura media con piel clara RGBA(0.833, 0.710, 0.630, 1.000)
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1024" name="LaAlturaAgrandaTodoYSigueApoyado" fullname="RoyalGames.Mundo.Pruebas.PruebaCuerpo.LaAlturaAgrandaTodoYSigueApoyado" classname="RoyalGames.Mundo.Pruebas.PruebaCuerpo" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 03:04:13Z" end-time="2026-12-30 03:04:14Z" duration="1.131668" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="1022" name="LaAlturaAgrandaTodoYSigueApoyado(&quot;Mujer&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaCuerpo.LaAlturaAgrandaTodoYSigueApoyado(&quot;Mujer&quot;)" methodname="LaAlturaAgrandaTodoYSigueApoyado" classname="RoyalGames.Mundo.Pruebas.PruebaCuerpo" runstate="Runnable" seed="758353843" result="Passed" start-time="2026-12-30 03:04:13Z" end-time="2026-12-30 03:04:13Z" duration="0.571599" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1023" name="LaAlturaAgrandaTodoYSigueApoyado(&quot;Hombre&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaCuerpo.LaAlturaAgrandaTodoYSigueApoyado(&quot;Hombre&quot;)" methodname="LaAlturaAgrandaTodoYSigueApoyado" classname="RoyalGames.Mundo.Pruebas.PruebaCuerpo" runstate="Runnable" seed="1216458615" result="Passed" start-time="2026-12-30 03:04:13Z" end-time="2026-12-30 03:04:14Z" duration="0.558658" asserts="0">
+                  <properties />
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1021" name="LasFormasCambianElCuerpo" fullname="RoyalGames.Mundo.Pruebas.PruebaCuerpo.LasFormasCambianElCuerpo" classname="RoyalGames.Mundo.Pruebas.PruebaCuerpo" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 03:04:14Z" end-time="2026-12-30 03:04:15Z" duration="0.713716" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="1019" name="LasFormasCambianElCuerpo(&quot;Mujer&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaCuerpo.LasFormasCambianElCuerpo(&quot;Mujer&quot;)" methodname="LasFormasCambianElCuerpo" classname="RoyalGames.Mundo.Pruebas.PruebaCuerpo" runstate="Runnable" seed="505084950" result="Passed" start-time="2026-12-30 03:04:14Z" end-time="2026-12-30 03:04:14Z" duration="0.340621" asserts="0">
+                  <properties />
+                  <output><![CDATA[[RoyalGames] Mujer: gordo mueve 16,9 cm, delgado 3,3 cm, músculo 3,3 cm
+]]></output>
+                </test-case>
+                <test-case id="1020" name="LasFormasCambianElCuerpo(&quot;Hombre&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaCuerpo.LasFormasCambianElCuerpo(&quot;Hombre&quot;)" methodname="LasFormasCambianElCuerpo" classname="RoyalGames.Mundo.Pruebas.PruebaCuerpo" runstate="Runnable" seed="1390134578" result="Passed" start-time="2026-12-30 03:04:14Z" end-time="2026-12-30 03:04:15Z" duration="0.371784" asserts="0">
+                  <properties />
+                  <output><![CDATA[[RoyalGames] Hombre: gordo mueve 19,9 cm, delgado 3,5 cm, músculo 3,0 cm
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1034" name="PruebaVestidor" fullname="RoyalGames.Mundo.Pruebas.PruebaVestidor" classname="RoyalGames.Mundo.Pruebas.PruebaVestidor" runstate="Runnable" testcasecount="12" result="Failed" site="Child" start-time="2026-12-30 03:04:15Z" end-time="2026-12-30 03:05:30Z" duration="75.461516" total="12" passed="11" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-suite type="ParameterizedMethod" id="1048" name="ElPeloCalzaConYSinCorona" fullname="RoyalGames.Mundo.Pruebas.PruebaVestidor.ElPeloCalzaConYSinCorona" classname="RoyalGames.Mundo.Pruebas.PruebaVestidor" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-12-30 03:04:15Z" end-time="2026-12-30 03:04:21Z" duration="6.026847" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1046" name="ElPeloCalzaConYSinCorona(&quot;Mujer&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaVestidor.ElPeloCalzaConYSinCorona(&quot;Mujer&quot;)" methodname="ElPeloCalzaConYSinCorona" classname="RoyalGames.Mundo.Pruebas.PruebaVestidor" runstate="Runnable" seed="810218958" result="Failed" start-time="2026-12-30 03:04:15Z" end-time="2026-12-30 03:04:17Z" duration="2.189707" asserts="0">
+                  <properties />
+                  <failure>
+                    <message><![CDATA[  Pelo_M1: Pelo_M1 se separa del cuerpo
+  Expected: less than 0.0900000036f
+  But was:  0.095446676f
+]]></message>
+                    <stack-trace><![CDATA[at RoyalGames.Mundo.Pruebas.PruebaVestidor.RevisarTela (UnityEngine.SkinnedMeshRenderer tela, UnityEngine.SkinnedMeshRenderer piel, System.String momento, System.Single maximo) [0x000ca] in D:\Kann\Desktop\Documentos\Proyectos\RoyalMundo3D\Assets\RoyalAvatar\Pruebas\PruebaVestidor.cs:314
+at RoyalGames.Mundo.Pruebas.PruebaVestidor+<ElPeloCalzaConYSinCorona>d__12.MoveNext () [0x00157] in D:\Kann\Desktop\Documentos\Proyectos\RoyalMundo3D\Assets\RoyalAvatar\Pruebas\PruebaVestidor.cs:187
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1.1.33\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:46
+]]></stack-trace>
+                  </failure>
+                  <output><![CDATA[[RoyalGames] PeloMelena PeloMelena: a lo sumo a 7,0 cm del cuerpo
+[RoyalGames] Mujer PeloMelena: el pelo llega a 107,8 mm del centro del aro
+[RoyalGames] Pelo_M1 Pelo_M1: a lo sumo a 9,5 cm del cuerpo
+]]></output>
+                </test-case>
+                <test-case id="1047" name="ElPeloCalzaConYSinCorona(&quot;Hombre&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaVestidor.ElPeloCalzaConYSinCorona(&quot;Hombre&quot;)" methodname="ElPeloCalzaConYSinCorona" classname="RoyalGames.Mundo.Pruebas.PruebaVestidor" runstate="Runnable" seed="176928468" result="Passed" start-time="2026-12-30 03:04:17Z" end-time="2026-12-30 03:04:21Z" duration="3.835542" asserts="0">
+                  <properties />
+                  <output><![CDATA[[RoyalGames] PeloCorto PeloCorto: a lo sumo a 4,6 cm del cuerpo
+[RoyalGames] Hombre PeloCorto: el pelo llega a 103,8 mm del centro del aro
+[RoyalGames] PeloMelena PeloMelena: a lo sumo a 6,7 cm del cuerpo
+[RoyalGames] Hombre PeloMelena: el pelo llega a 103,7 mm del centro del aro
+[RoyalGames] Pelo_H1 corriendo: a lo sumo a 8,1 cm del cuerpo
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1041" name="EmpiezaVestidoYLaRopaSigueAlCuerpo" fullname="RoyalGames.Mundo.Pruebas.PruebaVestidor.EmpiezaVestidoYLaRopaSigueAlCuerpo" classname="RoyalGames.Mundo.Pruebas.PruebaVestidor" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 03:04:21Z" end-time="2026-12-30 03:04:50Z" duration="29.102364" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="1039" name="EmpiezaVestidoYLaRopaSigueAlCuerpo(&quot;Mujer&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaVestidor.EmpiezaVestidoYLaRopaSigueAlCuerpo(&quot;Mujer&quot;)" methodname="EmpiezaVestidoYLaRopaSigueAlCuerpo" classname="RoyalGames.Mundo.Pruebas.PruebaVestidor" runstate="Runnable" seed="1257763887" result="Passed" start-time="2026-12-30 03:04:21Z" end-time="2026-12-30 03:04:37Z" duration="16.087407" asserts="0">
+                  <properties />
+                  <output><![CDATA[[RoyalGames] RemeraBasica normal quieto: a lo sumo a 2,5 cm del cuerpo
+[RoyalGames] PantalonBasico normal quieto: a lo sumo a 2,5 cm del cuerpo
+[RoyalGames] ZapatillasBasicas normal quieto: a lo sumo a 3,9 cm del cuerpo
+[RoyalGames] RemeraBasica normal corriendo: a lo sumo a 2,4 cm del cuerpo
+[RoyalGames] PantalonBasico normal corriendo: a lo sumo a 2,4 cm del cuerpo
+[RoyalGames] ZapatillasBasicas normal corriendo: a lo sumo a 4,0 cm del cuerpo
+[RoyalGames] RemeraBasica gordo quieto: a lo sumo a 2,7 cm del cuerpo
+[RoyalGames] PantalonBasico gordo quieto: a lo sumo a 2,3 cm del cuerpo
+[RoyalGames] ZapatillasBasicas gordo quieto: a lo sumo a 3,9 cm del cuerpo
+[RoyalGames] RemeraBasica gordo corriendo: a lo sumo a 2,7 cm del cuerpo
+[RoyalGames] PantalonBasico gordo corriendo: a lo sumo a 2,2 cm del cuerpo
+[RoyalGames] ZapatillasBasicas gordo corriendo: a lo sumo a 4,1 cm del cuerpo
+[RoyalGames] RemeraBasica delgado quieto: a lo sumo a 2,4 cm del cuerpo
+[RoyalGames] PantalonBasico delgado quieto: a lo sumo a 2,9 cm del cuerpo
+[RoyalGames] ZapatillasBasicas delgado quieto: a lo sumo a 3,9 cm del cuerpo
+[RoyalGames] RemeraBasica delgado corriendo: a lo sumo a 2,3 cm del cuerpo
+[RoyalGames] PantalonBasico delgado corriendo: a lo sumo a 2,7 cm del cuerpo
+[RoyalGames] ZapatillasBasicas delgado corriendo: a lo sumo a 3,9 cm del cuerpo
+[RoyalGames] RemeraBasica musculoso quieto: a lo sumo a 2,5 cm del cuerpo
+[RoyalGames] PantalonBasico musculoso quieto: a lo sumo a 2,3 cm del cuerpo
+[RoyalGames] ZapatillasBasicas musculoso quieto: a lo sumo a 3,9 cm del cuerpo
+[RoyalGames] RemeraBasica musculoso corriendo: a lo sumo a 2,5 cm del cuerpo
+[RoyalGames] PantalonBasico musculoso corriendo: a lo sumo a 2,4 cm del cuerpo
+[RoyalGames] ZapatillasBasicas musculoso corriendo: a lo sumo a 3,9 cm del cuerpo
+[RoyalGames] RemeraBasica bailando: a lo sumo a 2,5 cm del cuerpo
+[RoyalGames] PantalonBasico bailando: a lo sumo a 2,8 cm del cuerpo
+[RoyalGames] ZapatillasBasicas bailando: a lo sumo a 3,9 cm del cuerpo
+[RoyalGames] RemeraBasica bailando: a lo sumo a 2,5 cm del cuerpo
+[RoyalGames] PantalonBasico bailando: a lo sumo a 3,3 cm del cuerpo
+[RoyalGames] ZapatillasBasicas bailando: a lo sumo a 3,9 cm del cuerpo
+[RoyalGames] RemeraBasica bailando: a lo sumo a 2,5 cm del cuerpo
+[RoyalGames] PantalonBasico bailando: a lo sumo a 3,2 cm del cuerpo
+[RoyalGames] ZapatillasBasicas bailando: a lo sumo a 3,9 cm del cuerpo
+[RoyalGames] RemeraBasica bailando: a lo sumo a 2,5 cm del cuerpo
+[RoyalGames] PantalonBasico bailando: a lo sumo a 2,5 cm del cuerpo
+[RoyalGames] ZapatillasBasicas bailando: a lo sumo a 4,2 cm del cuerpo
+]]></output>
+                </test-case>
+                <test-case id="1040" name="EmpiezaVestidoYLaRopaSigueAlCuerpo(&quot;Hombre&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaVestidor.EmpiezaVestidoYLaRopaSigueAlCuerpo(&quot;Hombre&quot;)" methodname="EmpiezaVestidoYLaRopaSigueAlCuerpo" classname="RoyalGames.Mundo.Pruebas.PruebaVestidor" runstate="Runnable" seed="1761095119" result="Passed" start-time="2026-12-30 03:04:37Z" end-time="2026-12-30 03:04:50Z" duration="13.013074" asserts="0">
+                  <properties />
+                  <output><![CDATA[[RoyalGames] RemeraBasica normal quieto: a lo sumo a 2,3 cm del cuerpo
+[RoyalGames] PantalonBasico normal quieto: a lo sumo a 2,6 cm del cuerpo
+[RoyalGames] ZapatillasBasicas normal quieto: a lo sumo a 3,4 cm del cuerpo
+[RoyalGames] RemeraBasica normal corriendo: a lo sumo a 2,3 cm del cuerpo
+[RoyalGames] PantalonBasico normal corriendo: a lo sumo a 2,5 cm del cuerpo
+[RoyalGames] ZapatillasBasicas normal corriendo: a lo sumo a 3,4 cm del cuerpo
+[RoyalGames] RemeraBasica gordo quieto: a lo sumo a 2,7 cm del cuerpo
+[RoyalGames] PantalonBasico gordo quieto: a lo sumo a 2,4 cm del cuerpo
+[RoyalGames] ZapatillasBasicas gordo quieto: a lo sumo a 3,4 cm del cuerpo
+[RoyalGames] RemeraBasica gordo corriendo: a lo sumo a 2,7 cm del cuerpo
+[RoyalGames] PantalonBasico gordo corriendo: a lo sumo a 2,4 cm del cuerpo
+[RoyalGames] ZapatillasBasicas gordo corriendo: a lo sumo a 3,5 cm del cuerpo
+[RoyalGames] RemeraBasica delgado quieto: a lo sumo a 2,3 cm del cuerpo
+[RoyalGames] PantalonBasico delgado quieto: a lo sumo a 2,7 cm del cuerpo
+[RoyalGames] ZapatillasBasicas delgado quieto: a lo sumo a 3,4 cm del cuerpo
+[RoyalGames] RemeraBasica delgado corriendo: a lo sumo a 3,4 cm del cuerpo
+[RoyalGames] PantalonBasico delgado corriendo: a lo sumo a 2,7 cm del cuerpo
+[RoyalGames] ZapatillasBasicas delgado corriendo: a lo sumo a 3,6 cm del cuerpo
+[RoyalGames] RemeraBasica musculoso quieto: a lo sumo a 2,5 cm del cuerpo
+[RoyalGames] PantalonBasico musculoso quieto: a lo sumo a 2,5 cm del cuerpo
+[RoyalGames] ZapatillasBasicas musculoso quieto: a lo sumo a 3,4 cm del cuerpo
+[RoyalGames] RemeraBasica musculoso corriendo: a lo sumo a 2,9 cm del cuerpo
+[RoyalGames] PantalonBasico musculoso corriendo: a lo sumo a 2,5 cm del cuerpo
+[RoyalGames] ZapatillasBasicas musculoso corriendo: a lo sumo a 3,4 cm del cuerpo
+[RoyalGames] RemeraBasica bailando: a lo sumo a 2,6 cm del cuerpo
+[RoyalGames] PantalonBasico bailando: a lo sumo a 2,9 cm del cuerpo
+[RoyalGames] ZapatillasBasicas bailando: a lo sumo a 3,4 cm del cuerpo
+[RoyalGames] RemeraBasica bailando: a lo sumo a 2,3 cm del cuerpo
+[RoyalGames] PantalonBasico bailando: a lo sumo a 3,9 cm del cuerpo
+[RoyalGames] ZapatillasBasicas bailando: a lo sumo a 3,4 cm del cuerpo
+[RoyalGames] RemeraBasica bailando: a lo sumo a 3,6 cm del cuerpo
+[RoyalGames] PantalonBasico bailando: a lo sumo a 3,5 cm del cuerpo
+[RoyalGames] ZapatillasBasicas bailando: a lo sumo a 3,4 cm del cuerpo
+[RoyalGames] RemeraBasica bailando: a lo sumo a 3,6 cm del cuerpo
+[RoyalGames] PantalonBasico bailando: a lo sumo a 2,6 cm del cuerpo
+[RoyalGames] ZapatillasBasicas bailando: a lo sumo a 3,5 cm del cuerpo
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1037" name="LaCoronaCalzaEnLaCabeza" fullname="RoyalGames.Mundo.Pruebas.PruebaVestidor.LaCoronaCalzaEnLaCabeza" classname="RoyalGames.Mundo.Pruebas.PruebaVestidor" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 03:04:50Z" end-time="2026-12-30 03:04:52Z" duration="2.317811" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="1035" name="LaCoronaCalzaEnLaCabeza(&quot;Mujer&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaVestidor.LaCoronaCalzaEnLaCabeza(&quot;Mujer&quot;)" methodname="LaCoronaCalzaEnLaCabeza" classname="RoyalGames.Mundo.Pruebas.PruebaVestidor" runstate="Runnable" seed="472458022" result="Passed" start-time="2026-12-30 03:04:50Z" end-time="2026-12-30 03:04:51Z" duration="1.152034" asserts="0">
+                  <properties />
+                  <output><![CDATA[[RoyalGames] Mujer quieto: corona 0,243 m, base a 0,223 m del cuello, inclinada 4°
+[RoyalGames] Mujer caminando: corona 0,243 m, base a 0,223 m del cuello, inclinada 9°
+[RoyalGames] Mujer bailando: corona 0,243 m, base a 0,223 m del cuello, inclinada 4°
+[RoyalGames] Mujer bailando: corona 0,243 m, base a 0,223 m del cuello, inclinada 13°
+[RoyalGames] Mujer bailando: corona 0,243 m, base a 0,223 m del cuello, inclinada 6°
+[RoyalGames] Mujer bailando: corona 0,243 m, base a 0,223 m del cuello, inclinada 1°
+[RoyalGames] Mujer bailando: corona 0,243 m, base a 0,223 m del cuello, inclinada 7°
+[RoyalGames] Mujer bailando: corona 0,243 m, base a 0,223 m del cuello, inclinada 24°
+]]></output>
+                </test-case>
+                <test-case id="1036" name="LaCoronaCalzaEnLaCabeza(&quot;Hombre&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaVestidor.LaCoronaCalzaEnLaCabeza(&quot;Hombre&quot;)" methodname="LaCoronaCalzaEnLaCabeza" classname="RoyalGames.Mundo.Pruebas.PruebaVestidor" runstate="Runnable" seed="454673053" result="Passed" start-time="2026-12-30 03:04:51Z" end-time="2026-12-30 03:04:52Z" duration="1.163875" asserts="0">
+                  <properties />
+                  <output><![CDATA[[RoyalGames] Hombre quieto: corona 0,237 m, base a 0,213 m del cuello, inclinada 5°
+[RoyalGames] Hombre caminando: corona 0,237 m, base a 0,213 m del cuello, inclinada 5°
+[RoyalGames] Hombre bailando: corona 0,237 m, base a 0,213 m del cuello, inclinada 4°
+[RoyalGames] Hombre bailando: corona 0,237 m, base a 0,213 m del cuello, inclinada 13°
+[RoyalGames] Hombre bailando: corona 0,237 m, base a 0,213 m del cuello, inclinada 6°
+[RoyalGames] Hombre bailando: corona 0,237 m, base a 0,213 m del cuello, inclinada 1°
+[RoyalGames] Hombre bailando: corona 0,237 m, base a 0,213 m del cuello, inclinada 7°
+[RoyalGames] Hombre bailando: corona 0,237 m, base a 0,213 m del cuello, inclinada 24°
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1045" name="SeSacaLaRopaYVuelveLaPiel" fullname="RoyalGames.Mundo.Pruebas.PruebaVestidor.SeSacaLaRopaYVuelveLaPiel" classname="RoyalGames.Mundo.Pruebas.PruebaVestidor" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-30 03:04:52Z" end-time="2026-12-30 03:04:53Z" duration="1.163110" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="1042" name="SeSacaLaRopaYVuelveLaPiel(Torso)" fullname="RoyalGames.Mundo.Pruebas.PruebaVestidor.SeSacaLaRopaYVuelveLaPiel(Torso)" methodname="SeSacaLaRopaYVuelveLaPiel" classname="RoyalGames.Mundo.Pruebas.PruebaVestidor" runstate="Runnable" seed="86299645" result="Passed" start-time="2026-12-30 03:04:52Z" end-time="2026-12-30 03:04:52Z" duration="0.395741" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1043" name="SeSacaLaRopaYVuelveLaPiel(Piernas)" fullname="RoyalGames.Mundo.Pruebas.PruebaVestidor.SeSacaLaRopaYVuelveLaPiel(Piernas)" methodname="SeSacaLaRopaYVuelveLaPiel" classname="RoyalGames.Mundo.Pruebas.PruebaVestidor" runstate="Runnable" seed="83908921" result="Passed" start-time="2026-12-30 03:04:52Z" end-time="2026-12-30 03:04:53Z" duration="0.384100" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1044" name="SeSacaLaRopaYVuelveLaPiel(Pies)" fullname="RoyalGames.Mundo.Pruebas.PruebaVestidor.SeSacaLaRopaYVuelveLaPiel(Pies)" methodname="SeSacaLaRopaYVuelveLaPiel" classname="RoyalGames.Mundo.Pruebas.PruebaVestidor" runstate="Runnable" seed="98054925" result="Passed" start-time="2026-12-30 03:04:53Z" end-time="2026-12-30 03:04:53Z" duration="0.381586" asserts="0">
+                  <properties />
+                </test-case>
+              </test-suite>
+              <test-case id="1038" name="SigueConLaCoronaAlCambiarDePersonaje" fullname="RoyalGames.Mundo.Pruebas.PruebaVestidor.SigueConLaCoronaAlCambiarDePersonaje" methodname="SigueConLaCoronaAlCambiarDePersonaje" classname="RoyalGames.Mundo.Pruebas.PruebaVestidor" runstate="Runnable" seed="1455463542" result="Passed" start-time="2026-12-30 03:04:53Z" end-time="2026-12-30 03:04:54Z" duration="0.379107" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1051" name="TodosLosPeinadosCalzan" fullname="RoyalGames.Mundo.Pruebas.PruebaVestidor.TodosLosPeinadosCalzan" classname="RoyalGames.Mundo.Pruebas.PruebaVestidor" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 03:04:54Z" end-time="2026-12-30 03:05:30Z" duration="36.470026" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="1049" name="TodosLosPeinadosCalzan(&quot;Mujer&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaVestidor.TodosLosPeinadosCalzan(&quot;Mujer&quot;)" methodname="TodosLosPeinadosCalzan" classname="RoyalGames.Mundo.Pruebas.PruebaVestidor" runstate="Runnable" seed="1619491775" result="Passed" start-time="2026-12-30 03:04:54Z" end-time="2026-12-30 03:05:15Z" duration="21.780641" asserts="0">
+                  <properties />
+                  <output><![CDATA[[RoyalGames] Pelo_M1 Pelo_M1: a lo sumo a 9,5 cm del cuerpo
+[RoyalGames] Mujer Pelo_M1: el pelo llega a 108,2 mm del centro del aro
+[RoyalGames] Pelo_M2 Pelo_M2: a lo sumo a 9,0 cm del cuerpo
+[RoyalGames] Mujer Pelo_M2: el pelo llega a 108,3 mm del centro del aro
+[RoyalGames] Pelo_M3 Pelo_M3: a lo sumo a 9,2 cm del cuerpo
+[RoyalGames] Mujer Pelo_M3: el pelo llega a 106,7 mm del centro del aro
+[RoyalGames] Pelo_M4 Pelo_M4: a lo sumo a 9,9 cm del cuerpo
+[RoyalGames] Mujer Pelo_M4: el pelo llega a 108,1 mm del centro del aro
+[RoyalGames] Pelo_M5 Pelo_M5: a lo sumo a 12,3 cm del cuerpo
+[RoyalGames] Mujer Pelo_M5: el pelo llega a 107,4 mm del centro del aro
+[RoyalGames] Pelo_M6 Pelo_M6: a lo sumo a 12,1 cm del cuerpo
+[RoyalGames] Mujer Pelo_M6: el pelo llega a 107,9 mm del centro del aro
+[RoyalGames] Pelo_M7 Pelo_M7: a lo sumo a 7,2 cm del cuerpo
+[RoyalGames] Mujer Pelo_M7: el pelo llega a 107,9 mm del centro del aro
+[RoyalGames] Pelo_M8 Pelo_M8: a lo sumo a 9,6 cm del cuerpo
+[RoyalGames] Mujer Pelo_M8: el pelo llega a 105,8 mm del centro del aro
+[RoyalGames] Pelo_M9 Pelo_M9: a lo sumo a 8,6 cm del cuerpo
+[RoyalGames] Mujer Pelo_M9: el pelo llega a 105,8 mm del centro del aro
+[RoyalGames] Pelo_M10 Pelo_M10: a lo sumo a 8,6 cm del cuerpo
+[RoyalGames] Mujer Pelo_M10: el pelo llega a 108,8 mm del centro del aro
+[RoyalGames] Pelo_M11 Pelo_M11: a lo sumo a 9,3 cm del cuerpo
+[RoyalGames] Mujer Pelo_M11: el pelo llega a 109,0 mm del centro del aro
+[RoyalGames] Pelo_M12 Pelo_M12: a lo sumo a 8,5 cm del cuerpo
+[RoyalGames] Mujer Pelo_M12: el pelo llega a 106,8 mm del centro del aro
+[RoyalGames] Pelo_M13 Pelo_M13: a lo sumo a 9,3 cm del cuerpo
+[RoyalGames] Mujer Pelo_M13: el pelo llega a 108,9 mm del centro del aro
+[RoyalGames] Pelo_M14 Pelo_M14: a lo sumo a 8,8 cm del cuerpo
+[RoyalGames] Mujer Pelo_M14: el pelo llega a 109,1 mm del centro del aro
+[RoyalGames] PeloCorto PeloCorto: a lo sumo a 4,1 cm del cuerpo
+[RoyalGames] Mujer PeloCorto: el pelo llega a 108,2 mm del centro del aro
+[RoyalGames] PeloMelena PeloMelena: a lo sumo a 7,0 cm del cuerpo
+[RoyalGames] Mujer PeloMelena: el pelo llega a 107,8 mm del centro del aro
+]]></output>
+                </test-case>
+                <test-case id="1050" name="TodosLosPeinadosCalzan(&quot;Hombre&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaVestidor.TodosLosPeinadosCalzan(&quot;Hombre&quot;)" methodname="TodosLosPeinadosCalzan" classname="RoyalGames.Mundo.Pruebas.PruebaVestidor" runstate="Runnable" seed="1876665020" result="Passed" start-time="2026-12-30 03:05:15Z" end-time="2026-12-30 03:05:30Z" duration="14.687861" asserts="0">
+                  <properties />
+                  <output><![CDATA[[RoyalGames] PeloMelena PeloMelena: a lo sumo a 6,7 cm del cuerpo
+[RoyalGames] Hombre PeloMelena: el pelo llega a 103,7 mm del centro del aro
+[RoyalGames] Pelo_H1 Pelo_H1: a lo sumo a 8,1 cm del cuerpo
+[RoyalGames] Hombre Pelo_H1: el pelo llega a 104,4 mm del centro del aro
+[RoyalGames] Pelo_H2 Pelo_H2: a lo sumo a 4,6 cm del cuerpo
+[RoyalGames] Hombre Pelo_H2: el pelo llega a 103,7 mm del centro del aro
+[RoyalGames] Pelo_H3 Pelo_H3: a lo sumo a 5,1 cm del cuerpo
+[RoyalGames] Hombre Pelo_H3: el pelo llega a 103,5 mm del centro del aro
+[RoyalGames] Pelo_H4 Pelo_H4: a lo sumo a 8,5 cm del cuerpo
+[RoyalGames] Hombre Pelo_H4: el pelo llega a 103,7 mm del centro del aro
+[RoyalGames] Pelo_H5 Pelo_H5: a lo sumo a 21,2 cm del cuerpo
+[RoyalGames] Hombre Pelo_H5: el pelo llega a 103,6 mm del centro del aro
+[RoyalGames] Pelo_H6 Pelo_H6: a lo sumo a 9,2 cm del cuerpo
+[RoyalGames] Hombre Pelo_H6: el pelo llega a 104,7 mm del centro del aro
+[RoyalGames] Pelo_H7 Pelo_H7: a lo sumo a 9,6 cm del cuerpo
+[RoyalGames] Hombre Pelo_H7: el pelo llega a 104,7 mm del centro del aro
+[RoyalGames] Pelo_H8 Pelo_H8: a lo sumo a 5,2 cm del cuerpo
+[RoyalGames] Hombre Pelo_H8: el pelo llega a 104,0 mm del centro del aro
+[RoyalGames] Pelo_H9 Pelo_H9: a lo sumo a 12,1 cm del cuerpo
+[RoyalGames] Hombre Pelo_H9: el pelo llega a 105,0 mm del centro del aro
+[RoyalGames] Pelo_H10 Pelo_H10: a lo sumo a 6,5 cm del cuerpo
+[RoyalGames] Hombre Pelo_H10: el pelo llega a 105,4 mm del centro del aro
+[RoyalGames] Pelo_H11 Pelo_H11: a lo sumo a 6,1 cm del cuerpo
+[RoyalGames] Hombre Pelo_H11: el pelo llega a 106,5 mm del centro del aro
+[RoyalGames] Pelo_H12 Pelo_H12: a lo sumo a 10,5 cm del cuerpo
+[RoyalGames] Hombre Pelo_H12: el pelo llega a 104,4 mm del centro del aro
+[RoyalGames] PeloCorto PeloCorto: a lo sumo a 4,6 cm del cuerpo
+[RoyalGames] Hombre PeloCorto: el pelo llega a 103,8 mm del centro del aro
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1068" name="RoyalGames.Mundo.Sala.Pruebas.dll" fullname="D:/Kann/Desktop/Documentos/Proyectos/RoyalMundo3D/Library/ScriptAssemblies/RoyalGames.Mundo.Sala.Pruebas.dll" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-30 03:05:30Z" end-time="2026-12-30 03:05:42Z" duration="11.575643" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="16168" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1069" name="RoyalGames" fullname="RoyalGames" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-30 03:05:30Z" end-time="2026-12-30 03:05:42Z" duration="11.573492" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1070" name="Mundo" fullname="RoyalGames.Mundo" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-30 03:05:30Z" end-time="2026-12-30 03:05:42Z" duration="11.571699" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1071" name="Pruebas" fullname="RoyalGames.Mundo.Pruebas" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-30 03:05:30Z" end-time="2026-12-30 03:05:42Z" duration="11.568223" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1056" name="PruebaSala" fullname="RoyalGames.Mundo.Pruebas.PruebaSala" classname="RoyalGames.Mundo.Pruebas.PruebaSala" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-30 03:05:30Z" end-time="2026-12-30 03:05:42Z" duration="11.564293" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1062" name="CadaEncuadreMuestraLoQueTiene" fullname="RoyalGames.Mundo.Pruebas.PruebaSala.CadaEncuadreMuestraLoQueTiene" classname="RoyalGames.Mundo.Pruebas.PruebaSala" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 03:05:30Z" end-time="2026-12-30 03:05:35Z" duration="4.729069" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="1060" name="CadaEncuadreMuestraLoQueTiene(&quot;Mujer&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaSala.CadaEncuadreMuestraLoQueTiene(&quot;Mujer&quot;)" methodname="CadaEncuadreMuestraLoQueTiene" classname="RoyalGames.Mundo.Pruebas.PruebaSala" runstate="Runnable" seed="957144691" result="Passed" start-time="2026-12-30 03:05:30Z" end-time="2026-12-30 03:05:33Z" duration="3.176888" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1061" name="CadaEncuadreMuestraLoQueTiene(&quot;Hombre&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaSala.CadaEncuadreMuestraLoQueTiene(&quot;Hombre&quot;)" methodname="CadaEncuadreMuestraLoQueTiene" classname="RoyalGames.Mundo.Pruebas.PruebaSala" runstate="Runnable" seed="2049120898" result="Passed" start-time="2026-12-30 03:05:33Z" end-time="2026-12-30 03:05:35Z" duration="1.549951" asserts="0">
+                  <properties />
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1059" name="ElAvatarEstaParadoEnLaTarima" fullname="RoyalGames.Mundo.Pruebas.PruebaSala.ElAvatarEstaParadoEnLaTarima" classname="RoyalGames.Mundo.Pruebas.PruebaSala" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 03:05:35Z" end-time="2026-12-30 03:05:36Z" duration="0.814506" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="1057" name="ElAvatarEstaParadoEnLaTarima(&quot;Mujer&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaSala.ElAvatarEstaParadoEnLaTarima(&quot;Mujer&quot;)" methodname="ElAvatarEstaParadoEnLaTarima" classname="RoyalGames.Mundo.Pruebas.PruebaSala" runstate="Runnable" seed="1767792694" result="Passed" start-time="2026-12-30 03:05:35Z" end-time="2026-12-30 03:05:35Z" duration="0.379644" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1058" name="ElAvatarEstaParadoEnLaTarima(&quot;Hombre&quot;)" fullname="RoyalGames.Mundo.Pruebas.PruebaSala.ElAvatarEstaParadoEnLaTarima(&quot;Hombre&quot;)" methodname="ElAvatarEstaParadoEnLaTarima" classname="RoyalGames.Mundo.Pruebas.PruebaSala" runstate="Runnable" seed="305392392" result="Passed" start-time="2026-12-30 03:05:35Z" end-time="2026-12-30 03:05:36Z" duration="0.429815" asserts="0">
+                  <properties />
+                </test-case>
+              </test-suite>
+              <test-case id="1067" name="GirarALosCostadosNoInclina" fullname="RoyalGames.Mundo.Pruebas.PruebaSala.GirarALosCostadosNoInclina" methodname="GirarALosCostadosNoInclina" classname="RoyalGames.Mundo.Pruebas.PruebaSala" runstate="Runnable" seed="968262949" result="Passed" start-time="2026-12-30 03:05:36Z" end-time="2026-12-30 03:05:36Z" duration="0.612128" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+              </test-case>
+              <test-case id="1066" name="LaCamaraNoSaleDeLaSala" fullname="RoyalGames.Mundo.Pruebas.PruebaSala.LaCamaraNoSaleDeLaSala" methodname="LaCamaraNoSaleDeLaSala" classname="RoyalGames.Mundo.Pruebas.PruebaSala" runstate="Runnable" seed="33739694" result="Passed" start-time="2026-12-30 03:05:36Z" end-time="2026-12-30 03:05:38Z" duration="1.393912" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <output><![CDATA[[RoyalGames] Zoom al máximo en cuerpo: altura 3,60 m, a 3,79 m del centro
+[RoyalGames] Zoom al máximo en cara: altura 3,60 m, a 2,80 m del centro
+[RoyalGames] Zoom al máximo en pies: altura 3,15 m, a 4,24 m del centro
+]]></output>
+              </test-case>
+              <test-case id="1064" name="LaSalaEsLivianaParaCelulares" fullname="RoyalGames.Mundo.Pruebas.PruebaSala.LaSalaEsLivianaParaCelulares" methodname="LaSalaEsLivianaParaCelulares" classname="RoyalGames.Mundo.Pruebas.PruebaSala" runstate="Runnable" seed="132575058" result="Passed" start-time="2026-12-30 03:05:38Z" end-time="2026-12-30 03:05:38Z" duration="0.464834" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <output><![CDATA[[RoyalGames] Sala: 37664 triángulos, 12 objetos, 6 luces
+]]></output>
+              </test-case>
+              <test-case id="1065" name="LosEspejosReflejan" fullname="RoyalGames.Mundo.Pruebas.PruebaSala.LosEspejosReflejan" methodname="LosEspejosReflejan" classname="RoyalGames.Mundo.Pruebas.PruebaSala" runstate="Runnable" seed="777167047" result="Passed" start-time="2026-12-30 03:05:38Z" end-time="2026-12-30 03:05:39Z" duration="0.799422" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <output><![CDATA[[RoyalGames] Reflejo de Espejo en (3.17, 0.00, -3.97): brillo medio 0,017
+[RoyalGames] Reflejo de Espejo en (-3.17, 0.00, -3.97): brillo medio 0,014
+]]></output>
+              </test-case>
+              <test-case id="1063" name="PrendasYGestos" fullname="RoyalGames.Mundo.Pruebas.PruebaSala.PrendasYGestos" methodname="PrendasYGestos" classname="RoyalGames.Mundo.Pruebas.PruebaSala" runstate="Runnable" seed="1280501763" result="Passed" start-time="2026-12-30 03:05:39Z" end-time="2026-12-30 03:05:42Z" duration="2.743735" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
